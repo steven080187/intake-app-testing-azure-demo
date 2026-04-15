@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About NCADD-SFV</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 8px 0 12px;
+    line-height: 1.25;
+  }
+  .scrollbox {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    height: 260px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .scrollbox b { font-weight: 700; }
+  .scrollbox ul { margin: 8px 0 0 18px; padding: 0; }
+  .scrollbox li { margin: 6px 0; }
+  .check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  .sig {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .sig-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .sig-box {
+    height: 70px;
+    border: 1px dashed #9ca3af;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+  .field {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .disabled {
+    background: #eef0f3;
+    color: #9ca3af;
+  }
+  .btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .legal {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.35;
+    margin-top: 14px;
+  }
+
+
+/* App logo */
+.app-logo-wrap{display:flex;justify-content:center;align-items:center;padding:16px 12px 0;}
+.app-logo{width:min(340px, 80vw);height:auto;display:block;}
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+  <div class="app-logo-wrap"><img src="logo.svg" alt="NCADD Logo" class="app-logo"></div>
+
+<div class="wrap">
+
+
+<h1>About NCADD-SFV</h1>
+
+<div class="scrollbox">
+  <b>Who We Are</b><br>
+  NCADD-SFV (National Council on Alcoholism and Drug Dependence – San Fernando Valley) is a non-profit organization dedicated to providing comprehensive substance use disorder treatment services in the San Fernando Valley and surrounding communities.<br><br>
+  
+  <b>Our Mission</b><br>
+  We provide evidence-based, client-centered treatment for individuals and families affected by substance use disorders. Our services are designed to support recovery, promote wellness, and reduce the harm associated with alcohol and drug use.<br><br>
+  
+  <b>Services Offered</b><br>
+  NCADD-SFV provides a range of services including:
+  <ul>
+    <li>Outpatient counseling (individual and group)</li>
+    <li>Intensive outpatient programs (IOP)</li>
+    <li>Case management and care coordination</li>
+    <li>Medication-assisted treatment (MAT)</li>
+    <li>Recovery support services</li>
+    <li>Prevention and education</li>
+  </ul>
+  
+  <b>Your Rights as a Client</b><br>
+  You have the right to receive quality treatment in a respectful and safe environment. You have the right to participate in your treatment planning, to be informed about your diagnosis and treatment options, and to refuse treatment. You also have the right to file grievances and to have your confidentiality protected according to state and federal law.<br><br>
+  
+  <b>Your Responsibilities</b><br>
+  As a client of NCADD-SFV, you are expected to:
+  <ul>
+    <li>Attend scheduled appointments or notify staff in advance of absences</li>
+    <li>Participate actively in your treatment</li>
+    <li>Treat staff and other clients with respect</li>
+    <li>Follow program rules and guidelines</li>
+    <li>Provide accurate information about your health and substance use</li>
+    <li>Maintain active Medi-Cal eligibility (if applicable)</li>
+  </ul>
+</div>
+
+<div class="check">
+  <input type="checkbox" id="ack">
+  <div>
+    I acknowledge that I have reviewed and understand the information above.
+  </div>
+</div>
+
+<div class="sig">
+  <div class="sig-label">Patient Signature</div>
+  <img id="sigImage" style="max-width:100%; height:70px; border:1px dashed #9ca3af; border-radius:6px; background:#fff; display:block;" />
+</div>
+
+<div class="row">
+  <input type="text" id="patientName" class="field" placeholder="Printed Name" />
+  <input type="text" id="todayDate" class="field" placeholder="Date" />
+</div>
+
+<div class="sig">
+  <div class="sig-label">Counselor Review</div>
+  <div class="sig-box disabled"></div>
+</div>
+
+<div class="row">
+  <div class="field disabled">Counselor Name</div>
+  <div class="field disabled">Date</div>
+</div>
+
+<button class="btn">Save &amp; Continue</button>
+
+<div class="legal">
+  This acknowledgment reflects patient review and understanding.  
+  This document is not considered complete or binding until reviewed and signed by counselor.
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const patientName = getPatientName();
+  const currentDate = getCurrentDate();
+  
+  if (patientName) {
+    document.getElementById('patientName').value = patientName;
+  }
+  
+  if (currentDate) {
+    document.getElementById('todayDate').value = currentDate;
+  }
+  
+  // Load signature when checkbox is checked
+  const beginData = loadFormData('beginData_v1');
+  const checkbox = document.getElementById('ack');
+  const sigImage = document.getElementById('sigImage');
+  
+  checkbox.addEventListener('change', function() {
+    if (this.checked && beginData && beginData.signature) {
+      sigImage.src = beginData.signature;
+    } else {
+      sigImage.src = '';
+    }
+  });
+  
+  const btn = document.querySelector('.btn');
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    const checkbox = document.getElementById('ack');
+    if (!checkbox.checked) {
+      alert('Please check the acknowledgment box.');
+      return;
+    }
+    
+    const patientNameValue = document.getElementById('patientName').value.trim();
+    const todayDateValue = document.getElementById('todayDate').value.trim();
+    
+    if (!patientNameValue || !todayDateValue) {
+      alert('Please fill in all fields.');
+      return;
+    }
+    
+    const whoweareData = {
+      fields: {
+        patientName: patientNameValue,
+        todayDate: todayDateValue,
+        acknowledged: checkbox.checked
+      },
+      radios: {}
+    };
+    
+    saveFormData('whoweareData_v1', whoweareData);
+
+      try{ recordConsentEvent("whoweare"); }catch(e){ console.warn(e); }
+      navigateToPage('confidentiality.html');
+  });
+});
+</script>
+
+</body>
+</html>

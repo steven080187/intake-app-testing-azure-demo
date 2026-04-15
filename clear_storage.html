@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Clear Storage</title>
+
+<style>
+/* App logo */
+.app-logo-wrap{display:flex;justify-content:center;align-items:center;padding:16px 12px 0;}
+.app-logo{width:min(340px, 80vw);height:auto;display:block;}
+</style>
+</head>
+<body>
+  <div class="app-logo-wrap"><img src="logo.svg" alt="NCADD Logo" class="app-logo"></div>
+
+<h1>Clearing localStorage...</h1>
+<script>
+localStorage.clear();
+document.write('<p>Storage cleared! <a href="begin.html">Go to begin.html</a></p>');
+</script>
+</body>
+</html>

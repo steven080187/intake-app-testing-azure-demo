@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Child & Elder Abuse Reporting Procedure</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 8px 0 12px;
+  }
+  .divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 16px 0;
+  }
+  .scrollbox {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    height: 260px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .scrollbox b { font-weight: 700; }
+  .scrollbox ol, .scrollbox ul { margin: 8px 0 0 18px; padding: 0; }
+  .scrollbox li { margin: 6px 0; }
+  .callout {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    color: #7f1d1d;
+  }
+  .check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  .sig {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .sig-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .sig-box {
+    height: 70px;
+    border: 1px dashed #9ca3af;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+  .field {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .disabled {
+    background: #eef0f3;
+    color: #9ca3af;
+  }
+  .btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .legal {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.35;
+    margin-top: 14px;
+  }
+
+
+/* App logo */
+.app-logo-wrap{display:flex;justify-content:center;align-items:center;padding:16px 12px 0;}
+.app-logo{width:min(340px, 80vw);height:auto;display:block;}
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+  <div class="app-logo-wrap"><img src="logo.svg" alt="NCADD Logo" class="app-logo"></div>
+
+<div class="wrap">
+
+
+<h1>Child &amp; Elder Abuse Reporting Procedure</h1>
+
+<div class="scrollbox">
+  <b>Child Abuse Reporting:</b><br>
+  Patient understands that Section 11166 of the Penal Code requires that all alcohol treatment facilities employees who have knowledge of,
+  or who observe a child in a professional capacity (or within the scope of employment), whom employee knows or reasonably believes has been
+  the victim of child abuse, must report the known or suspected instance of child abuse to a child abuse protective agency immediately or as soon
+  as practically possible by telephone.<br><br>
+
+  <div class="callout">
+    <b>Hotline:</b> 800-540-400<br>
+    <b>Telephone:</b> 213-351-5601<br>
+    Written report must be prepared and sent within <b>36 hours</b> of receiving information.
+  </div>
+
+  <b>Elder Abuse Reporting:</b><br>
+  When an alcohol program employee knows or suspects that a dependent adult has been abused or neglected, employee shall take the following actions:
+  <ol>
+    <li>Telephone the Department of Public Social Services (DPSS) Adult Protective Services Division, or the law enforcement agency with jurisdiction.</li>
+    <li><b>Hotline:</b> 800-992-1660</li>
+    <li>Submit a written report within <b>36 hours</b> using Form No. PA 1980.</li>
+  </ol>
+</div>
+
+<div class="check">
+  <input type="checkbox" id="ack">
+  <div>
+    I acknowledge that I have reviewed and understand the information above.
+  </div>
+</div>
+
+<div class="sig">
+  <div class="sig-label">Patient Signature</div>
+  <img id="sigImage" style="max-width:100%; height:70px; border:1px dashed #9ca3af; border-radius:6px; background:#fff; display:block;" />
+</div>
+
+<div class="row">
+  <input type="text" id="patientName" class="field" placeholder="Printed Name" />
+  <input type="text" id="todayDate" class="field" placeholder="Date" />
+</div>
+
+<div class="divider"></div>
+
+<div class="sig">
+  <div class="sig-label">Counselor Review</div>
+  <div class="sig-box disabled"></div>
+</div>
+
+<div class="row">
+  <div class="field disabled">Counselor Name</div>
+  <div class="field disabled">Date</div>
+</div>
+
+<button class="btn">Save &amp; Continue</button>
+
+<div class="legal">
+  This acknowledgment reflects patient review and understanding.  
+  This document is not considered complete or binding until reviewed and signed by counselor.
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const patientName = getPatientName();
+  const currentDate = getCurrentDate();
+  
+  if (patientName) {
+    document.getElementById('patientName').value = patientName;
+  }
+  
+  if (currentDate) {
+    document.getElementById('todayDate').value = currentDate;
+  }
+  
+  // Load signature when checkbox is checked
+  const beginData = loadFormData('beginData_v1');
+  const checkbox = document.getElementById('ack');
+  const sigImage = document.getElementById('sigImage');
+  
+  checkbox.addEventListener('change', function() {
+    if (this.checked && beginData && beginData.signature) {
+      sigImage.src = beginData.signature;
+    } else {
+      sigImage.src = '';
+    }
+  });
+  
+  const btn = document.querySelector('.btn');
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    const checkbox = document.getElementById('ack');
+    if (!checkbox.checked) {
+      alert('Please check the acknowledgment box.');
+      return;
+    }
+    
+    const patientNameValue = document.getElementById('patientName').value.trim();
+    const todayDateValue = document.getElementById('todayDate').value.trim();
+    
+    if (!patientNameValue || !todayDateValue) {
+      alert('Please fill in all fields.');
+      return;
+    }
+    
+    const abuseData = {
+      fields: {
+        patientName: patientNameValue,
+        todayDate: todayDateValue,
+        acknowledged: checkbox.checked
+      },
+      radios: {}
+    };
+    
+    saveFormData('abuseData_v1', abuseData);
+
+      try{ recordConsentEvent("abuse"); }catch(e){ console.warn(e); }
+      navigateToPage('telehealth.html');
+  });
+});
+</script>
+</body>
+</html>

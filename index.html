@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NCADD Intake</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+
+<style>
+:root{
+  --bg:#f4f6f8;
+  --card:#fff;
+  --border:#cbd5e1;
+  --primary:#1976d2;
+  --primarySoft:#e3f0ff;
+  --text:#0f172a;
+  --muted:#475569;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  /* Prevent double scroll bars. Individual screens handle their own scrolling. */
+  overflow:hidden;
+}
+.screen{
+  display:none;
+  position:absolute;
+  inset:0;
+  padding:32px;
+  box-sizing:border-box;
+  /* Critical: allow scrolling when a screen grows taller than the viewport
+     (e.g., Accessibility Support details). */
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.screen.active{ display:flex; }
+.center{
+  width:100%;
+  /* Use min-height so content can grow and the parent .screen can scroll. */
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  /* Top-align by default so expanded sections never hide navigation buttons. */
+  justify-content:flex-start;
+  gap:22px;
+  text-align:center;
+  padding:18px 0 42px 0;
+}
+.center.isShort{
+  /* When the content fits, keep the original centered feel. */
+  justify-content:center;
+  padding:0;
+}
+.wrap{
+  max-width:900px;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+.question{ font-size:28px; font-weight:700; }
+.subtext{ font-size:15px; color:var(--muted); max-width:640px; }
+.options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  justify-content:center;
+}
+.card{
+  background:var(--card);
+  border:2px solid var(--border);
+  border-radius:18px;
+  padding:16px 22px;
+  font-size:18px;
+  cursor:pointer;
+  min-width:220px;
+}
+.card.selected{
+  border-color:var(--primary);
+  background:var(--primarySoft);
+}
+.fieldCol{
+  width:100%;
+  max-width:560px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+input{
+  width:100%;
+  font-size:18px;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid var(--border);
+}
+button{
+  font-size:20px;
+  padding:16px 34px;
+  border-radius:16px;
+  border:none;
+  cursor:pointer;
+  background:var(--primary);
+  color:white;
+}
+.logo{ max-width:360px; width:80%; height:auto; display:block; }
+
+.backBtn{
+  background: transparent;
+  color: #475569;
+  font-size: 16px;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+.backBtn:hover{
+  background: #e5e7eb;
+}
+@media (max-width: 480px){
+  .logo{
+    max-width:240px;
+  }
+}
+
+</style>
+
+<script>
+  // Offline-safe embedded logo
+  const LOGO_DATA_URL = "logo.svg";
+  function applyLogo(){
+    // common patterns across pages
+    const byId = document.getElementById("logo");
+    if(byId) byId.src = LOGO_DATA_URL;
+    document.querySelectorAll('img.logo, .brand img, img[data-logo="1"]').forEach(img=>img.src = LOGO_DATA_URL);
+  }
+  document.addEventListener("DOMContentLoaded", applyLogo);
+</script>
+
+</head>
+
+<body>
+
+<!-- SCREENS -->
+
+<div class="screen active" id="s0">
+  <div class="center">
+    <img id="logo" src="logo.svg"  alt="Logo" class="logo">
+    <button onclick="go(1)">Welcome To Recovery</button>
+  </div>
+</div>
+
+
+<div class="screen" id="s1">
+  <div class="center"><div class="wrap">
+    <div class="question" data-i18n="lang_q">Preferred language</div>
+    <div class="options">
+      <div class="card radio" data-lang="en">English</div>
+      <div class="card radio" data-lang="es">Español</div>
+    </div>
+    <button onclick="setLanguageAndGo(2)">Next</button>
+  </div></div>
+</div>
+
+<div class="screen" id="s2"><div class="center"><div class="wrap">
+  <div class="question" data-i18n="location_q">Which location are you enrolling at?</div>
+  <div class="options">
+    <div class="card radio" data-k="location">Van Nuys</div>
+    <div class="card radio" data-k="location">Santa Clarita</div>
+  </div>
+  <button onclick="go(3)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s3"><div class="center"><div class="wrap">
+  <div class="question" data-i18n="substances_q">
+  Which substances are you seeking support for?
+</div>
+  <div class="subtext">Select all that apply.</div>
+  <div class="options multi">
+    <div class="card">Alcohol</div>
+    <div class="card">Methamphetamine</div>
+    <div class="card">Cocaine / Crack</div>
+    <div class="card">Opioids</div>
+    <div class="card">Benzodiazepines</div>
+    <div class="card">Cannabis</div>
+    <div class="card">Other</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(4)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s4"><div class="center"><div class="wrap">
+  <div class="question" data-i18n="mat_q">
+  Medication-Assisted Treatment (MAT)
+</div>
+  <div class="subtext">
+    Medication-Assisted Treatment (MAT) combines FDA-approved medications with counseling and support.
+    These medications can help reduce cravings, manage withdrawal symptoms, and support long-term recovery.
+    MAT is optional and individualized — choosing MAT does not replace counseling or mean you are “not sober.”
+    <br><br>
+    <strong>Medi-Cal covers MAT for eligible participants.</strong>
+  </div>
+  <div class="options">
+    <div class="card radio" data-k="mat">Yes</div>
+    <div class="card radio" data-k="mat">No</div>
+    <div class="card radio" data-k="mat">Not sure yet</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(5)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s5"><div class="center"><div class="wrap">
+  <div class="question" data-i18n="contact_q">
+  How can we contact you?
+</div>
+  <div class="fieldCol">
+    <input placeholder="Full legal name">
+    <input placeholder="Street address">
+    <input placeholder="City">
+    <input placeholder="ZIP code">
+    <input placeholder="Home phone">
+    <input placeholder="Cell phone">
+    <input placeholder="Email address">
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(6)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s6"><div class="center"><div class="wrap">
+  <div class="question" data-i18n="sex_q">
+  What sex were you assigned at birth?
+ </div>
+  <div class="subtext">We ask this for medical and reporting purposes.</div>
+  <div class="options">
+    <div class="card radio" data-k="sex">Male</div>
+    <div class="card radio" data-k="sex">Female</div>
+    <div class="card radio" data-k="sex">Intersex</div>
+    <div class="card radio" data-k="sex">Prefer not to disclose</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(7)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s7"><div class="center"><div class="wrap">
+  <div class="question">Are you currently pregnant or breastfeeding?</div>
+  <div class="subtext">Only answer if this applies to you.</div>
+  <div class="options">
+    <div class="card radio" data-k="preg">Yes</div>
+    <div class="card radio" data-k="preg">No</div>
+    <div class="card radio" data-k="preg">Not applicable</div>
+    <div class="card radio" data-k="preg">Prefer not to disclose</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(8)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s8"><div class="center"><div class="wrap">
+  <div class="question">How do you describe your gender identity?</div>
+  <div class="options">
+    <div class="card radio" data-k="gender">Man</div>
+    <div class="card radio" data-k="gender">Woman</div>
+    <div class="card radio" data-k="gender">Transgender man</div>
+    <div class="card radio" data-k="gender">Transgender woman</div>
+    <div class="card radio" data-k="gender">Non-binary / gender diverse</div>
+    <div class="card radio" data-k="gender">Prefer not to disclose</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(9)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s9"><div class="center"><div class="wrap">
+  <div class="question">How do you describe your sexual orientation?</div>
+  <div class="options">
+    <div class="card radio" data-k="orient">Straight / heterosexual</div>
+    <div class="card radio" data-k="orient">Gay</div>
+    <div class="card radio" data-k="orient">Lesbian</div>
+    <div class="card radio" data-k="orient">Bisexual</div>
+    <div class="card radio" data-k="orient">Questioning / unsure</div>
+    <div class="card radio" data-k="orient">Prefer not to disclose</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(10)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s10"><div class="center"><div class="wrap">
+  <div class="question">Marital status</div>
+  <div class="options">
+    <div class="card radio">Single</div>
+    <div class="card radio">Married</div>
+    <div class="card radio">Divorced</div>
+    <div class="card radio">Separated</div>
+    <div class="card radio">Widowed</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(11)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s11"><div class="center"><div class="wrap">
+  <div class="question">Ethnicity</div>
+  <div class="options">
+    <div class="card radio">Hispanic or Latino</div>
+    <div class="card radio">Not Hispanic or Latino</div>
+    <div class="card radio">Prefer not to disclose</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(12)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s12"><div class="center"><div class="wrap">
+  <div class="question">Race</div>
+  <div class="subtext">Select all that apply.</div>
+  <div class="options multi">
+    <div class="card">White</div>
+    <div class="card">Black or African American</div>
+    <div class="card">Asian</div>
+    <div class="card">American Indian or Alaska Native</div>
+    <div class="card">Native Hawaiian or Other Pacific Islander</div>
+    <div class="card">Other</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(13)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s13"><div class="center"><div class="wrap">
+  <div class="question">Do you need any accommodations or accessibility support?</div>
+  <div class="options">
+    <div class="card radio" data-k="accommodations" data-v="Yes">Yes</div>
+    <div class="card radio" data-k="accommodations" data-v="No">No</div>
+  </div>
+
+  <div id="acc_details" class="detailsBox" style="display:none;margin-top:12px;">
+    <div class="subtext" style="margin:0 0 10px 0;">If yes, please select what applies or type details.</div>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+      <div class="card radio" data-k="accommodations_list">Mobility / wheelchair access</div>
+      <div class="card radio" data-k="accommodations_list">Hearing assistance</div>
+      <div class="card radio" data-k="accommodations_list">Vision assistance</div>
+      <div class="card radio" data-k="accommodations_list">Interpreter / language support</div>
+      <div class="card radio" data-k="accommodations_list">Reading / writing help</div>
+      <div class="card radio" data-k="accommodations_list">Other</div>
+    </div>
+    <textarea id="acc_free" placeholder="Type any details here..." style="width:100%;min-height:90px;padding:12px;border:1px solid #e5e7eb;border-radius:14px;font-size:15px;"></textarea>
+  </div>
+
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(14)">Next</button>
+</div></div></div></div></div>
+
+<div class="screen" id="s14"><div class="center"><div class="wrap">
+  <div class="question">Do you have an Advance Healthcare Directive?</div>
+  <div class="subtext">
+    An advance healthcare directive is a legal document that lets you share your healthcare wishes
+    and name someone to make medical decisions for you if you are unable to do so.
+  </div>
+  <div class="options">
+    <div class="card radio" data-k="advance_directive" data-v="Yes">Yes</div>
+    <div class="card radio" data-k="advance_directive" data-v="No">No</div>
+  </div>
+
+  <div id="adv_details" style="display:none;margin-top:12px;">
+    <textarea id="adv_free" placeholder="If yes, please provide details (e.g., where it’s stored, who has a copy, who is the decision-maker)..." style="width:100%;min-height:90px;padding:12px;border:1px solid #e5e7eb;border-radius:14px;font-size:15px;"></textarea>
+  </div>
+
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(15)">Next</button>
+</div></div></div></div></div>
+
+<div class="screen" id="s15"><div class="center"><div class="wrap">
+  <div class="question">Are you a veteran of the U.S. Armed Forces?</div>
+  <div class="options">
+    <div class="card radio">Yes</div>
+    <div class="card radio">No</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(16)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s16"><div class="center"><div class="wrap">
+  <div class="question">What is your current employment status?</div>
+  <div class="options">
+    <div class="card radio">Employed full-time</div>
+    <div class="card radio">Employed part-time</div>
+    <div class="card radio">Unemployed</div>
+    <div class="card radio">Student</div>
+    <div class="card radio">Retired</div>
+    <div class="card radio">Disabled</div>
+    <div class="card radio">Temporary or seasonal work</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(17)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s17"><div class="center"><div class="wrap">
+  <div class="question">Do you receive any public assistance?</div>
+  <div class="subtext">Select all that apply.</div>
+  <div class="options multi">
+    <div class="card">Medi-Cal</div>
+    <div class="card">SSI</div>
+    <div class="card">SSDI</div>
+    <div class="card">CalFresh</div>
+    <div class="card">None</div>
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(18)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s18"><div class="center"><div class="wrap">
+  <div class="question" data-i18n="emergency_q">
+  Emergency contact
+</div>
+  <div class="subtext">
+    For your safety, we need at least one emergency contact on file. This person will only be contacted if there’s an emergency.
+  </div>
+
+  <div class="fieldCol">
+    <input placeholder="Full name">
+    <input placeholder="Relationship">
+    <input placeholder="Address">
+    <input placeholder="Phone number">
+  </div>
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="go(19)">Next</button>
+</div></div></div>
+
+<div class="screen" id="s19"><div class="center"><div class="wrap">
+  <div class="question">Court or care coordination involvement</div>
+  <div class="subtext">
+    Let us know if you are working with a probation officer, parole officer, case manager,
+    social worker, or other supervising agency. If you would like us to send an enrollment
+    letter or verification, please enter their information below.
+  </div>
+  <div class="options multi">
+    <div class="card">Probation officer</div>
+    <div class="card">Parole officer</div>
+    <div class="card">Case manager</div>
+    <div class="card">Social worker</div>
+    <div class="card">None</div>
+  </div>
+  <input placeholder="Name, agency, phone or email (optional)">
+  <button class="backBtn" onclick="goBack()">← Back</button>
+  <button onclick="finishClientInfo()">Next</button>
+</div></div></div>
+
+
+<script src="./jspdf.umd.min.js"></script>
+
+<script>
+/* ---------- navigation ---------- */
+let historyStack = [];
+
+function adjustCentering(){
+  const screen = document.querySelector('.screen.active');
+  if(!screen) return;
+  const center = screen.querySelector('.center');
+  if(!center) return;
+
+  // reset scroll position when entering a screen
+  screen.scrollTop = 0;
+
+  // If content fits, keep it vertically centered; otherwise top-align and allow scrolling.
+  const fits = screen.scrollHeight <= screen.clientHeight + 2;
+  center.classList.toggle('isShort', fits);
+}
+
+function go(n){
+  const current = document.querySelector('.screen.active');
+  if(current){
+    const currentId = parseInt(current.id.replace('s',''));
+    historyStack.push(currentId);
+  }
+
+  // Only show pregnancy screen if sex at birth is Female
+  if(n === 7){
+    const selected = document.querySelector('.radio[data-k="sex"].selected');
+    const female = selected && selected.textContent.trim() === "Female";
+    if(!female) n = 8; // skip pregnancy screen
+  }
+
+  document.querySelectorAll('.screen').forEach(s =>
+    s.classList.remove('active')
+  );
+  document.getElementById('s' + n).classList.add('active'); if(n === 20){
+    resizeCanvas();
+  }
+  document.querySelectorAll('.backBtn').forEach(btn => {
+    btn.style.display = (n === 0 || n === 1 || n === 21) ? 'none' : 'inline-block';
+  });
+
+  // run after layout
+  requestAnimationFrame(adjustCentering);
+
+}
+function goBack(){
+  if(historyStack.length === 0) return;
+
+  const prev = historyStack.pop();
+
+  document.querySelectorAll('.screen').forEach(s =>
+    s.classList.remove('active')
+  );
+  document.getElementById('s' + prev).classList.add('active');
+
+  requestAnimationFrame(adjustCentering);
+}
+
+
+
+/* ---------- radio + multi select ---------- */
+/* ---------- signature drawing ---------- */
+const canvas = document.getElementById('sig');
+const ctx = canvas ? canvas.getContext('2d') : null;
+let drawing = false;
+
+function resizeCanvas(){
+  if(!canvas || !ctx) return;
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('resize', ()=> requestAnimationFrame(adjustCentering));
+
+// Initial layout pass
+requestAnimationFrame(adjustCentering);
+
+function getPos(e){
+  if(!canvas) return { x: 0, y: 0 };
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+  return { x, y };
+}
+
+function start(e){
+  if(!ctx) return;
+  e.preventDefault();
+  drawing = true;
+  const pos = getPos(e);
+  ctx.beginPath();
+  ctx.moveTo(pos.x, pos.y);
+}
+
+function move(e){
+  if(!drawing || !ctx) return;
+  e.preventDefault();
+  const pos = getPos(e);
+  ctx.lineTo(pos.x, pos.y);
+  ctx.stroke();
+}
+
+function end(){
+  drawing = false;
+}
+
+/* mouse */
+if(canvas){
+canvas.addEventListener('mousedown', start);
+canvas.addEventListener('mousemove', move);
+canvas.addEventListener('mouseup', end);
+canvas.addEventListener('mouseleave', end);
+
+/* touch */
+canvas.addEventListener('touchstart', start, { passive:false });
+canvas.addEventListener('touchmove', move, { passive:false });
+canvas.addEventListener('touchend', end);
+}
+function generatePDF(){
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+  
+  function val(placeholder){
+  const el = document.querySelector(`input[placeholder="${placeholder}"]`);
+  return el ? el.value : "";
+}
+
+  // Title
+  pdf.setFontSize(16);
+  pdf.text("NCADD Intake Form", 20, 20);
+
+
+  let y = 35;
+
+pdf.setFontSize(14);
+pdf.text("Identifying Information", 20, y);
+y += 8;
+
+pdf.setFontSize(12);
+pdf.text(`Full Name: ${val("Full legal name")}`, 20, y); y += 6;
+pdf.text(`Street Address: ${val("Street address")}`, 20, y); y += 6;
+pdf.text(`City: ${val("City")}`, 20, y); y += 6;
+pdf.text(`ZIP Code: ${val("ZIP code")}`, 20, y); y += 6;
+pdf.text(`Home Phone: ${val("Home phone")}`, 20, y); y += 6;
+pdf.text(`Cell Phone: ${val("Cell phone")}`, 20, y); y += 6;
+pdf.text(`Email: ${val("Email address")}`, 20, y); y += 10;
+pdf.setFontSize(14);
+pdf.text("Emergency Contact", 20, y);
+y += 8;
+
+pdf.setFontSize(12);
+pdf.text(`Name: ${val("Full name")}`, 20, y); y += 6;
+pdf.text(`Relationship: ${val("Relationship")}`, 20, y); y += 6;
+pdf.text(`Address: ${val("Address")}`, 20, y); y += 6;
+pdf.text(`Phone: ${val("Phone number")}`, 20, y); y += 10;
+
+
+// Signature
+const canvas = document.getElementById('sig');
+if(canvas){
+  const imgData = canvas.toDataURL("image/png");
+  pdf.text("Signature:", 20, y);
+  y += 5;
+  pdf.addImage(imgData, "PNG", 20, y, 150, 40);
+  y += 45;
+}
+
+pdf.text("Date: " + new Date().toLocaleString(), 20, y);
+pdf.save("NCADD_Intake.pdf");
+}
+
+
+
+</script>
+
+<script>
+let currentLang = 'en';
+
+const translations = {
+  en: {
+    lang_q: "Preferred language",
+    welcome: "Welcome To Recovery",
+    location_q: "Which location are you enrolling at?",
+    substances_q: "Which substances are you seeking support for?",
+    mat_q: "Medication-Assisted Treatment (MAT)",
+    contact_q: "How can we contact you?",
+    sex_q: "What sex were you assigned at birth?",
+    emergency_q: "Emergency contact"
+    // you can add more gradually
+  },
+  es: {
+    lang_q: "Idioma preferido",
+    welcome: "Bienvenido a la recuperación",
+    location_q: "¿En qué ubicación se está inscribiendo?",
+    substances_q: "¿Para qué sustancias busca apoyo?",
+    mat_q: "Tratamiento asistido con medicamentos (MAT)",
+    contact_q: "¿Cómo podemos comunicarnos con usted?",
+    sex_q: "¿Qué sexo se le asignó al nacer?",
+    emergency_q: "Contacto de emergencia"
+  }
+};
+
+function applyLanguage(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(translations[lang][key]){
+      el.textContent = translations[lang][key];
+    }
+  });
+}
+
+function setLanguageAndGo(){
+  const selected = document.querySelector('[data-lang].selected');
+  if(!selected) return;
+  applyLanguage(selected.dataset.lang);
+  go(2); // continue to location screen
+}
+</script>
+<script>
+function finishClientInfo(){
+  // OPTIONAL: save a tiny flag for now (we can store full client info later)
+  localStorage.setItem("clientInfoComplete", "true");
+
+  // Go to SNAP
+  window.location.href = "SNAP.html";
+}
+
+/* ---------- autosave (offline) ---------- */
+const INTAKE_STORE_KEY = "intakeData_v1";
+
+function collectIntake(){
+  const data = { fields:{}, radios:{}, multi:{}, signature: null };
+  // inputs by screen + placeholder
+  document.querySelectorAll('.screen').forEach(scr=>{
+    scr.querySelectorAll('input, textarea, select').forEach(el=>{
+      const key = scr.id + "::" + (el.getAttribute("placeholder") || el.name || el.id || "");
+      if(!key.trim()) return;
+      data.fields[key] = el.value || "";
+    });
+  });
+
+  // radios + multi chips use data-k
+  const byK = {};
+  document.querySelectorAll('.radio').forEach(el=>{
+    const k = el.getAttribute("data-k");
+    if(!k) return;
+    if(!byK[k]) byK[k] = { single:[], multi:[] };
+    const isSel = el.classList.contains("selected");
+    if(!isSel) return;
+    // if the element is inside a .chips container, treat as multi
+    const isMulti = !!el.closest('.chips');
+    if(isMulti) byK[k].multi.push(el.textContent.trim());
+    else byK[k].single = [el.textContent.trim()];
+  });
+  Object.keys(byK).forEach(k=>{
+    if(byK[k].multi.length) data.multi[k] = byK[k].multi;
+    if(byK[k].single.length) data.radios[k] = byK[k].single[0];
+  });
+
+  // signature canvas
+  const c = document.getElementById('sig');
+  if(c){
+    try{ data.signature = c.toDataURL("image/png"); }catch(e){}
+  }
+  return data;
+}
+
+function saveIntake(){
+  try{
+    localStorage.setItem(INTAKE_STORE_KEY, JSON.stringify(collectIntake()));
+  }catch(e){}
+}
+
+function loadIntake(){
+  const raw = localStorage.getItem(INTAKE_STORE_KEY);
+  if(!raw) return;
+  let data=null;
+  try{ data = JSON.parse(raw); }catch(e){ return; }
+  if(!data || !data.fields) return;
+
+  document.querySelectorAll('.screen').forEach(scr=>{
+    scr.querySelectorAll('input, textarea, select').forEach(el=>{
+      const key = scr.id + "::" + (el.getAttribute("placeholder") || el.name || el.id || "");
+      if(key in data.fields) el.value = data.fields[key] || "";
+    });
+  });
+
+  // restore single radios
+  if(data.radios){
+    Object.keys(data.radios).forEach(k=>{
+      const wanted = data.radios[k];
+      document.querySelectorAll('.radio[data-k="'+k+'"]').forEach(el=>{
+        if(!el.closest('.chips')){
+          el.classList.toggle('selected', el.textContent.trim() === wanted);
+        }
+      });
+    });
+  }
+  // restore multi chips
+  if(data.multi){
+    Object.keys(data.multi).forEach(k=>{
+      const wanted = new Set(data.multi[k] || []);
+      document.querySelectorAll('.radio[data-k="'+k+'"]').forEach(el=>{
+        if(el.closest('.chips')){
+          el.classList.toggle('selected', wanted.has(el.textContent.trim()));
+        }
+      });
+    });
+  }
+
+  // restore signature
+  if(data.signature){
+    const img = new Image();
+    img.onload = ()=>{
+      const c = document.getElementById('sig');
+      if(!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.drawImage(img,0,0,c.width,c.height);
+    };
+    img.src = data.signature;
+  }
+}
+
+
+function getRadioValue(k){
+  const sel = document.querySelector('.radio[data-k="'+k+'"].selected');
+  return sel ? (sel.getAttribute("data-v") || sel.textContent.trim()) : "";
+}
+
+function updateConditional(){
+  const acc = getRadioValue("accommodations");
+  const accBox = document.getElementById("acc_details");
+  if(accBox) accBox.style.display = (acc==="Yes") ? "block" : "none";
+
+  const adv = getRadioValue("advance_directive");
+  const advBox = document.getElementById("adv_details");
+  if(advBox) advBox.style.display = (adv==="Yes") ? "block" : "none";
+
+  // Re-evaluate layout when conditional sections appear/disappear.
+  requestAnimationFrame(adjustCentering);
+}
+
+function wireRadios(){
+  // data-k radios (used for conditional questions + saved keys)
+  document.querySelectorAll('.radio[data-k]').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      const k = el.getAttribute('data-k');
+      const inChips = !!el.closest('.chips');
+
+      // accommodations_list behaves like multi-select chips
+      if(k === "accommodations_list" && inChips){
+        el.classList.toggle('selected');
+      }else{
+        // Single-select per key. Allow deselect by tapping the selected option again.
+        const already = el.classList.contains('selected');
+        document.querySelectorAll('.radio[data-k="'+k+'"]').forEach(sib=>{
+          if(k==="accommodations_list" && !!sib.closest('.chips')) return;
+          sib.classList.remove('selected');
+        });
+        if(!already) el.classList.add('selected');
+      }
+
+      updateConditional();
+      saveIntake();
+      e.stopPropagation();
+    });
+  });
+
+  // plain radios (no data-k) used for most single-choice questions
+  document.querySelectorAll('.radio:not([data-k])').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      const container = el.closest('.options') || el.parentElement;
+      const already = el.classList.contains('selected');
+
+      if(container){
+        // only clear plain radios within the same option group
+        container.querySelectorAll('.radio:not([data-k])').forEach(sib=>{
+          if(sib !== el) sib.classList.remove('selected');
+        });
+      }
+      if(already) el.classList.remove('selected');
+      else el.classList.add('selected');
+
+      saveIntake();
+      e.stopPropagation();
+    });
+  });
+
+
+  // multi-select option cards (e.g., substances). These are NOT radios and should toggle independently.
+  document.querySelectorAll('.options.multi .card:not(.radio)').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      el.classList.toggle('selected');
+      saveIntake();
+      e.stopPropagation();
+    });
+  });
+
+  // free text save
+  ["acc_free","adv_free"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.addEventListener('input', saveIntake);
+  });
+}
+
+
+// autosave hooks
+window.addEventListener('DOMContentLoaded', ()=>{
+  loadIntake();
+  wireRadios();
+  updateConditional();
+  document.addEventListener('input', (e)=>{
+    if(e.target && e.target.closest('.screen')) saveIntake();
+  });
+});
+
+</script>
+
+
+</body>
+</html>

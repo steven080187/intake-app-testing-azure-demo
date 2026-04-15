@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codes of Conduct & Program Expectations</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 8px 0 12px;
+    line-height: 1.25;
+  }
+  h2 {
+    font-size: 16px;
+    margin: 14px 0 8px;
+  }
+  .divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 16px 0;
+  }
+  .scrollbox {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .scrollbox ol {
+    margin: 8px 0 0 18px;
+    padding: 0;
+  }
+  .scrollbox li {
+    margin: 8px 0;
+  }
+  .check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    margin: 14px 0;
+  }
+  .sig {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .sig-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .sig-box {
+    height: 70px;
+    border: 1px dashed #9ca3af;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+  .field {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .disabled {
+    background: #eef0f3;
+    color: #9ca3af;
+  }
+  .btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .legal {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.35;
+    margin-top: 14px;
+  }
+
+
+/* App logo */
+.app-logo-wrap{display:flex;justify-content:center;align-items:center;padding:16px 12px 0;}
+.app-logo{width:min(340px, 80vw);height:auto;display:block;}
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+  <div class="app-logo-wrap"><img src="logo.svg" alt="NCADD Logo" class="app-logo"></div>
+
+<div class="wrap">
+
+
+<h1>Codes of Conduct & Program Expectations</h1>
+
+<!-- Client Code of Conduct -->
+<h2>Client Code of Conduct</h2>
+<div class="scrollbox">
+  Clients are expected to:
+  <ol>
+    <li>Treat staff and volunteers with respect and honesty.</li>
+    <li>Refrain from discriminatory or derogatory language or behavior, including sexism, racism, homophobia, biphobia, and transphobia.</li>
+    <li>Inform staff of needs and changes in circumstances to receive appropriate services.</li>
+    <li>Provide advance notice when requesting services to allow timely coordination.</li>
+    <li>Maintain confidentiality of other clients, patients, and staff.</li>
+    <li>Understand that staff may not be available on a drop-in basis and appointments may be required.</li>
+    <li>Address concerns or problems in a mature and respectful manner according to program policies.</li>
+    <li>Understand that harassing, bullying, or defamatory social media activity involving NCADD-SFV staff or clients is unacceptable.</li>
+    <li>Adhere to Group Guidelines provided during intake.</li>
+    <li>Adhere to the Toxicology Testing Policy provided during intake.</li>
+    <li>Adhere to the Admission Agreement provided during intake.</li>
+  </ol>
+</div>
+
+<div class="check">
+  <input type="checkbox" id="ackClient">
+  <div>
+    I acknowledge that I have reviewed and understand the Client Code of Conduct.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Program Code of Conduct -->
+<h2>Program Code of Conduct & Boundaries</h2>
+<div class="scrollbox">
+  The following program rules and boundaries apply to participation in NCADD-SFV services:
+  <ol>
+    <li>Use of alcohol or illegal drugs on program premises or while representing NCADD-SFV is strictly prohibited.</li>
+    <li>Impairment related to substance use that affects participation or conduct is prohibited.</li>
+    <li>Personal or sexual relationships between staff and active clients are strictly prohibited.</li>
+    <li>Sexual harassment between participants or toward staff is prohibited.</li>
+    <li>Unlawful discrimination is prohibited.</li>
+    <li>Conflicts of interest or personal or financial gain are prohibited.</li>
+    <li>Breach of confidentiality of participants is prohibited.</li>
+    <li>Verbal, emotional, or physical abuse is prohibited.</li>
+  </ol>
+</div>
+
+<div class="check">
+  <input type="checkbox" id="ackProgram">
+  <div>
+    I acknowledge that I have reviewed and understand the Program Code of Conduct and program boundaries.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Signature -->
+<div class="sig">
+  <div class="sig-label">Client Signature</div>
+  <img id="sigImage" style="max-width:100%; height:70px; border:1px dashed #9ca3af; border-radius:6px; background:#fff; display:block;" />
+</div>
+
+<div class="row">
+  <input type="text" id="patientName" class="field" placeholder="Printed Name" />
+  <input type="text" id="todayDate" class="field" placeholder="Date" />
+</div>
+
+<div class="divider"></div>
+
+<div class="sig">
+  <div class="sig-label">Counselor Review</div>
+  <div class="sig-box disabled"></div>
+</div>
+
+<div class="row">
+  <div class="field disabled">Counselor Name</div>
+  <div class="field disabled">Date</div>
+</div>
+
+<button class="btn">Save &amp; Continue</button>
+
+<div class="legal">
+  This acknowledgment documents client receipt and review of the Client Code of Conduct and the
+  Program Code of Conduct, which are maintained separately in NCADD-SFV policy records.
+  This document is not considered complete until reviewed and signed by counselor.
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const patientName = getPatientName();
+  const currentDate = getCurrentDate();
+  
+  if (patientName) document.getElementById('patientName').value = patientName;
+  if (currentDate) document.getElementById('todayDate').value = currentDate;
+  
+  // Load signature when BOTH checkboxes are checked
+  const beginData = loadFormData('beginData_v1');
+  const ackClient = document.getElementById('ackClient');
+  const ackProgram = document.getElementById('ackProgram');
+  const sigImage = document.getElementById('sigImage');
+  
+  function updateSignature() {
+    if (ackClient.checked && ackProgram.checked && beginData && beginData.signature) {
+      sigImage.src = beginData.signature;
+    } else {
+      sigImage.src = '';
+    }
+  }
+  
+  ackClient.addEventListener('change', updateSignature);
+  ackProgram.addEventListener('change', updateSignature);
+  
+  const btn = document.querySelector('.btn');
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    if (!ackClient.checked || !ackProgram.checked) {
+      alert('Please check both acknowledgment boxes.');
+      return;
+    }
+    
+    const patientNameValue = document.getElementById('patientName').value.trim();
+    const todayDateValue = document.getElementById('todayDate').value.trim();
+    
+    if (!patientNameValue || !todayDateValue) {
+      alert('Please fill in all fields.');
+      return;
+    }
+    
+    const codesofconductData = {
+      fields: {
+        patientName: patientNameValue,
+        todayDate: todayDateValue,
+        acknowledgedClient: ackClient.checked,
+        acknowledgedProgram: ackProgram.checked
+      },
+      radios: {}
+    };
+    
+    saveFormData('codesofconductData_v1', codesofconductData);
+
+      try{ recordConsentEvent("codesofconduct"); }catch(e){ console.warn(e); }
+      navigateToPage('grievance.html');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consent Forms</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 18px 16px 24px;
+  }
+  .logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 6px 0;
+    text-align: center;
+  }
+  .sub {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .text {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 20px 0;
+  }
+  .check {
+    display: flex;
+    gap: 10px;
+    font-size: 15px;
+    margin: 18px 0;
+  }
+  canvas {
+    width: 100%;
+    height: 90px;
+    border: 2px dashed #9ca3af;
+    border-radius: 8px;
+    background: #fff;
+    touch-action: none;
+  }
+  .row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .field {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+  }
+  .btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 17px;
+    margin-top: 18px;
+  }
+
+
+/* App logo */
+.app-logo-wrap{display:flex;justify-content:center;align-items:center;padding:16px 12px 0;}
+.app-logo{width:min(340px, 80vw);height:auto;display:block;}
+</style>
+<script src="data.js"></script>
+</head>
+
+<body>
+  <div class="app-logo-wrap"><img src="logo.svg" alt="NCADD Logo" class="app-logo"></div>
+
+<div class="wrap">
+
+  <!-- Inline SVG logo (self-contained, never breaks) -->
+
+  <h1>Consent Forms</h1>
+  <div class="sub">Please review this information before moving forward.</div>
+
+  <div class="text">
+    During this intake, you will review several required forms related to your care,
+    privacy, and participation in the program.
+  </div>
+
+  <div class="text">
+    You will sign once here. As you review each form, you will acknowledge it and
+    your signature will be applied with the date and time. 
+  </div>
+  
+  <div class="text">
+    These documents are not considered complete or binding until reviewed and signed by a counselor at your first appointment.
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="check">
+    <input type="checkbox">
+    <div>I understand how the signing process works and agree to proceed.</div>
+  </div>
+
+  <canvas id="sig"></canvas>
+
+  <div class="row">
+    <input type="text" class="field" id="patientName" />
+    <input type="text" class="field" id="todayDate" />
+  </div>
+
+  <button class="btn">Consent Forms</button>
+
+</div>
+
+<script>
+  const canvas = document.getElementById('sig');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let drawing = false;
+
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - r.left, y: t.clientY - r.top };
+  }
+
+  function start(e) {
+    drawing = true;
+    const p = pos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  }
+
+  function move(e) {
+    if (!drawing) return;
+    const p = pos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  }
+
+  function end() { drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  canvas.addEventListener('mouseup', end);
+  canvas.addEventListener('mouseleave', end);
+  canvas.addEventListener('touchstart', start);
+  canvas.addEventListener('touchmove', move);
+  canvas.addEventListener('touchend', end);
+</script>
+</body>
+</html>
+
+<script>
+// Add button click handler
+document.addEventListener('DOMContentLoaded', function() {
+  // Auto-fill patient name and date
+  const patientName = getPatientName();
+  const currentDate = getCurrentDate();
+  
+  if (patientName) {
+    const nameField = document.getElementById('patientName');
+    if (nameField) nameField.value = patientName;
+  }
+  
+  if (currentDate) {
+    const dateField = document.getElementById('todayDate');
+    if (dateField) dateField.value = currentDate;
+  }
+  
+  // Add button click handler
+  const btn = document.querySelector('.btn');
+  if (btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      // Validate inputs
+      const patientNameValue = document.getElementById('patientName').value.trim();
+      const todayDateValue = document.getElementById('todayDate').value.trim();
+      
+      if (!patientNameValue || !todayDateValue) {
+        alert('Please fill in all fields.');
+        return;
+      }
+      
+      // Check if signature was drawn
+      const canvas = document.getElementById('sig');
+      const ctx = canvas.getContext('2d');
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let hasDrawn = false;
+      
+      for (let i = 0; i < imageData.data.length; i += 4) {
+        if (imageData.data[i + 3] > 0) {
+          hasDrawn = true;
+          break;
+        }
+      }
+      
+      if (!hasDrawn) {
+        alert('Please provide your signature.');
+        return;
+      }
+      
+      // Save signature data for consent pages to reference
+      const beginData = {
+        signature: canvas.toDataURL(),
+        patientName: patientNameValue,
+        todayDate: todayDateValue
+      };
+      
+      saveFormData('beginData_v1', beginData);
+      
+      // Navigate to next page
+
+      try{ recordConsentEvent("begin"); }catch(e){ console.warn(e); }
+      navigateToPage('whoweare.html');
+    });
+  }
+});
+</script>

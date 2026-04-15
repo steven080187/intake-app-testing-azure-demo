@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SNAP Assessment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background: #f7f7f7;
+  padding: 20px;
+  color: #222;
+  max-width: 900px;
+  margin: auto;
+}
+
+.logo {
+  display: block;
+  margin: 20px auto 10px auto;
+  max-width: 320px;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 10px;
+}
+
+h2 {
+  margin-top: 40px;
+}
+
+p {
+  color: #444;
+  line-height: 1.5;
+}
+
+.intro {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 6px solid #0fb9b1;
+  margin-bottom: 30px;
+}
+
+.snap-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.snap-item {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 2px solid #bbb;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+/* SECTION COLORS */
+.snap-group[data-group="strengths"] .snap-item.active {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(46,125,50,0.6);
+}
+
+.snap-group[data-group="needs"] .snap-item.active {
+  background: #c62828;
+  border-color: #c62828;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(198,40,40,0.6);
+}
+
+.snap-group[data-group="abilities"] .snap-item.active {
+  background: #1565c0;
+  border-color: #1565c0;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(21,101,192,0.6);
+}
+
+.snap-group[data-group="preferences"] .snap-item.active {
+  background: #6a1b9a;
+  border-color: #6a1b9a;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(106,27,154,0.6);
+}
+
+.submit-container {
+  text-align: center;
+  margin: 50px 0;
+}
+
+.submit-btn {
+  padding: 14px 28px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+</style>
+
+<script>
+  // Offline-safe embedded logo
+  const LOGO_DATA_URL = "logo.svg";
+  function applyLogo(){
+    // common patterns across pages
+    const byId = document.getElementById("logo");
+    if(byId) byId.src = LOGO_DATA_URL;
+    document.querySelectorAll('img.logo, .brand img, img[data-logo="1"]').forEach(img=>img.src = LOGO_DATA_URL);
+  }
+  document.addEventListener("DOMContentLoaded", applyLogo);
+</script>
+
+</head>
+
+<body>
+
+<!-- LOGO -->
+<img id="logo" src="logo.svg" alt="NCADD Logo" class="logo">
+
+<h1>SNAP Assessment</h1>
+
+<div class="intro">
+  <p>
+    The SNAP assessment is just a conversation tool we use to get a clear picture of what will help you in treatment. It looks at four things-- your <strong>Strengths</strong>,
+    <strong>Needs</strong>, <strong>Abilities</strong>, and
+    <strong>Preferences</strong> It helps us understand what you’re already good at, what support you might want, what you feel capable of doing right now, and how you’d like your treatment to look. There are no right or wrong answers. It’s simply a way for us to work together and make sure your treatment plan fits you.
+  <p>
+    Tap every word or phrase that applies to you. There are no right or wrong
+    answers. Choose as many as you feel describe you right now.
+  </p>
+  <p>
+    Your selections help guide treatment planning and support services.
+  </p>
+</div>
+
+<!-- STRENGTHS -->
+<h2>Strengths</h2>
+<div class="snap-group" data-group="strengths">
+  <button class="snap-item">Ability to ask for help</button>
+  <button class="snap-item">Determined</button>
+  <button class="snap-item">Good social support system</button>
+  <button class="snap-item">Organized</button>
+  <button class="snap-item">Honest</button>
+  <button class="snap-item">Articulate</button>
+  <button class="snap-item">Dependable</button>
+  <button class="snap-item">Good physical health</button>
+  <button class="snap-item">Spiritual</button>
+  <button class="snap-item">Self-reliant</button>
+  <button class="snap-item">Centered</button>
+  <button class="snap-item">Honors commitments</button>
+  <button class="snap-item">Enthusiastic</button>
+  <button class="snap-item">Humorous</button>
+  <button class="snap-item">Considerate</button>
+  <button class="snap-item">Supportive of others</button>
+  <button class="snap-item">Creative</button>
+  <button class="snap-item">Intelligent</button>
+  <button class="snap-item">Well liked by others</button>
+</div>
+
+<!-- NEEDS -->
+<h2>Needs</h2>
+<div class="snap-group" data-group="needs">
+  <button class="snap-item">Advanced directives</button>
+  <button class="snap-item">Grief counseling</button>
+  <button class="snap-item">Relapse prevention</button>
+  <button class="snap-item">Social supports</button>
+  <button class="snap-item">Abuse/Trauma counseling</button>
+  <button class="snap-item">Increase self-esteem</button>
+  <button class="snap-item">Relationship skills</button>
+  <button class="snap-item">Anger management</button>
+  <button class="snap-item">Insomnia relief</button>
+  <button class="snap-item">Boundaries</button>
+  <button class="snap-item">Employment assistance</button>
+  <button class="snap-item">HIV/AIDS counseling</button>
+  <button class="snap-item">Housing/Shelter</button>
+  <button class="snap-item">Stress reduction</button>
+  <button class="snap-item">Education assistance</button>
+  <button class="snap-item">Medical consultation</button>
+  <button class="snap-item">Understanding diagnosis</button>
+  <button class="snap-item">Impulse control</button>
+  <button class="snap-item">Financial counseling</button>
+  <button class="snap-item">Medication education</button>
+  <button class="snap-item">Transportation assistance</button>
+  <button class="snap-item">Public assistance</button>
+  <button class="snap-item">Vocational training</button>
+  <button class="snap-item">Other</button>
+</div>
+
+<!-- ABILITIES -->
+<h2>Abilities</h2>
+<div class="snap-group" data-group="abilities">
+  <button class="snap-item">Time management</button>
+  <button class="snap-item">Computer literate</button>
+  <button class="snap-item">Works well with people</button>
+  <button class="snap-item">Manages money well</button>
+  <button class="snap-item">Artistic/Creative</button>
+  <button class="snap-item">Has GED/Diploma</button>
+  <button class="snap-item">Assertive in a positive way</button>
+  <button class="snap-item">Employable</button>
+  <button class="snap-item">Has empathy toward others</button>
+  <button class="snap-item">Problem solving skills</button>
+  <button class="snap-item">Follows directions</button>
+  <button class="snap-item">Good parenting skills</button>
+  <button class="snap-item">Makes friends easily</button>
+  <button class="snap-item">Takes medications as prescribed</button>
+  <button class="snap-item">Volunteer work</button>
+  <button class="snap-item">Other</button>
+</div>
+
+<!-- PREFERENCES -->
+<h2>Preferences</h2>
+<div class="snap-group" data-group="preferences">
+  <button class="snap-item">AA/NA appointments</button>
+  <button class="snap-item">Individual therapy</button>
+  <button class="snap-item">Group therapy</button>
+  <button class="snap-item">Family therapy</button>
+  <button class="snap-item">Male therapist</button>
+  <button class="snap-item">Spiritual guidance</button>
+  <button class="snap-item">Therapy in home</button>
+  <button class="snap-item">Therapy in office</button>
+  <button class="snap-item">Therapy in school</button>
+  <button class="snap-item">Hearing impaired services</button>
+  <button class="snap-item">Sign-language interpreter</button>
+  <button class="snap-item">Other</button>
+</div>
+
+<div class="submit-container">
+  <button class="submit-btn" onclick="finishSNAP()">Submit</button>
+</div>
+
+<script src="jspdf.umd.min.js"></script>
+
+<script>
+const snapData = {
+  strengths: [],
+  needs: [],
+  abilities: [],
+  preferences: []
+};
+
+document.querySelectorAll('.snap-item').forEach(button => {
+  button.addEventListener('click', () => {
+    const group = button.closest('.snap-group').dataset.group;
+    const value = button.textContent;
+
+    button.classList.toggle('active');
+
+    if (snapData[group].includes(value)) {
+      snapData[group] = snapData[group].filter(v => v !== value);
+    } else {
+      snapData[group].push(value);
+    }
+  });
+});
+
+function generatePDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFontSize(16);
+  doc.text("SNAP Assessment Summary", 10, 15);
+
+  let y = 30;
+  doc.setFontSize(11);
+
+  for (const section in snapData) {
+    doc.text(section.toUpperCase(), 10, y);
+    y += 6;
+
+    if (snapData[section].length === 0) {
+      doc.text("- None selected", 12, y);
+      y += 6;
+    } else {
+      snapData[section].forEach(item => {
+        doc.text("• " + item, 12, y);
+        y += 6;
+        if (y > 270) {
+          doc.addPage();
+          y = 20;
+        }
+      });
+    }
+    y += 6;
+  }
+
+  doc.save("SNAP_Assessment.pdf");
+}
+</script>
+<script>
+function finishSNAP(){
+  // Save the full snapData object (strengths/needs/abilities/preferences)
+  localStorage.setItem("snapData", JSON.stringify(snapData));
+
+  // Go to final transition page
+  localStorage.setItem("snapComplete","true");
+  window.location.href = "medical.html";
+}
+</script>
+
+</body>
+</html>

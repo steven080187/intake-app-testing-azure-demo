@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Health Questionnaire</title>
+<style>
+  :root {
+    --teal:#19b7b2;
+    --blue:#0b5aa6;
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --border:#e5e7eb;
+  }
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);margin:0;color:var(--text);}
+  .topbar{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border-bottom:1px solid var(--border);}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand img{height:34px;width:auto;}
+  .brand .t{font-weight:800;letter-spacing:.02em;}
+  .wrap{max-width:880px;margin:18px auto;padding:0 14px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,.06);padding:18px;}
+  .meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;}
+  .meta input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;font-size:15px;}
+  @media (max-width:760px){.meta{grid-template-columns:1fr;}}
+  .progress{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 14px 0;}
+  .bar{flex:1;height:10px;background:#e9eef3;border-radius:999px;overflow:hidden;}
+  .bar > div{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));width:0%;}
+  .ptext{font-size:13px;color:var(--muted);white-space:nowrap;}
+  .qno{font-weight:800;}
+  .qtext{font-size:18px;line-height:1.35;margin:6px 0 14px 0;}
+  .yn{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+  .dateRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;}
+  .ghostSmall{border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer;}
+
+  .pill{border:1px solid var(--border);border-radius:999px;padding:10px 14px;cursor:pointer;user-select:none;background:#fff;}
+  .pill.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(25,118,210,.12);}
+  textarea{width:100%;min-height:120px;padding:12px;border:1px solid var(--border);border-radius:12px;font-size:15px;resize:vertical;}
+  table{width:100%;border-collapse:collapse;margin-top:10px;}
+  th,td{border:1px solid var(--border);padding:8px;vertical-align:top;font-size:14px;}
+  th{background:#f8fafc;text-align:left;}
+  .btnrow{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;}
+  button{border:none;border-radius:12px;padding:12px 14px;font-size:15px;cursor:pointer;}
+  .ghost{background:#eef2f7;color:#0f172a;}
+  .primary{background:#1976d2;color:#fff;}
+  .danger{background:#ef4444;color:#fff;}
+  .small{font-size:13px;color:var(--muted);}
+  .add{margin-top:10px;background:#0ea5e9;color:#fff;}
+  .note{margin-top:12px;padding:10px 12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;color:#7c2d12;font-size:13px;}
+</style>
+
+<script>
+  // Offline-safe embedded logo
+  const LOGO_DATA_URL = "logo.svg";
+  function applyLogo(){
+    // common patterns across pages
+    const byId = document.getElementById("logo");
+    if(byId) byId.src = LOGO_DATA_URL;
+    document.querySelectorAll('img.logo, .brand img, img[data-logo="1"]').forEach(img=>img.src = LOGO_DATA_URL);
+  }
+  document.addEventListener("DOMContentLoaded", applyLogo);
+</script>
+
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <img id="logo" src="logo.svg" alt="NCADD-SFV" />
+      <div class="t">Health Questionnaire</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div id="intro" style="margin-bottom:14px;">
+    <div style="font-weight:800;font-size:20px;margin-bottom:6px;">Health Questionnaire</div>
+    <div style="color:var(--muted);line-height:1.45;">
+      Next, we’re going to ask a few questions about personal health and medical history. Please answer as best as possible.
+      If you are not sure about a date, you can choose “I don’t remember.”
+    </div>
+    <button id="btnStart" class="btn" style="margin-top:14px;">Start</button>
+  </div>
+  <div id="questionArea" style="display:none;">
+<div class="progress">
+        <div class="bar"><div id="barFill"></div></div>
+        <div class="ptext"><span id="pNow">1</span> / <span id="pTotal">47</span></div>
+      </div>
+
+      <div class="qno" id="qNo">Question 1</div>
+      <div class="qtext" id="qText"></div>
+
+      <div class="yn" id="ynRow"></div>
+
+      <div id="follow"></div>
+
+      <div class="btnrow">
+        <button class="ghost" id="btnPrev">Back</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="ghost" id="btnSave">Save</button>
+          <button class="primary" id="btnNext">Next</button>
+        </div>
+      </div>
+
+      
+  </div>
+
+    </div>
+  </div>
+
+<script>
+const QUESTIONS = [{"n": 1, "text": "Have you ever had a heart attack or any problem associated with the heart? If yes, list when, diagnosis, and if currently taking medication.", "type": "details"}, {"n": 2, "text": "Are you currently experiencing chest pain(s)? If yes, give details.", "type": "details"}, {"n": 3, "text": "Do you have any serious health problems or illnesses (such as tuberculosis or active pneumonia) that may be contagious to others around you? If yes, give details.", "type": "details"}, {"n": 4, "text": "Have you ever tested positive for tuberculosis? If yes, when? Give details.", "type": "details"}, {"n": 5, "text": "Have you ever been treated for HIV or AIDS? If yes, when? Give details.", "type": "details"}, {"n": 6, "text": "Have you ever tested positive for a sexually transmitted infection? If yes, give details and list any medications you are taking.", "type": "details"}, {"n": 7, "text": "Have you had a head injury in the last six (6) months? Have you ever had a head injury that resulted in a period of loss of consciousness? If yes, give details.", "type": "details"}, {"n": 8, "text": "Have you ever been diagnosed with diabetes? If yes, give details including insulin, oral medications, or special diet.", "type": "details"}, {"n": 9, "text": "Do you have any open lesions/wounds? If yes, explain and list any medications you are taking.", "type": "details"}, {"n": 10, "text": "Have you ever had any form of seizures, delirium tremens or convulsions? If yes, give date of last episode(s) and list any medications you are taking.", "type": "details"}, {"n": 11, "text": "Do you use a C-PAP machine or are you dependent upon oxygen? If yes, explain.", "type": "details"}, {"n": 12, "text": "Have you ever had a stroke? If yes, give details.", "type": "details"}, {"n": 13, "text": "Are you pregnant?", "type": "details", "allowNA": true}, {"n": 14, "text": "Are you receiving prenatal care?", "type": "details", "allowNA": true}, {"n": 15, "text": "Any complications? If yes, explain.", "type": "details", "allowNA": true}, {"n": 16, "text": "Do you have a history of any other illness that may require frequent medical attention? If yes, give details and list any medications you are taking.", "type": "details"}, {"n": 17, "text": "Have you ever had blood clots in the legs or elsewhere that required medical attention? If yes, give details.", "type": "details"}, {"n": 18, "text": "Have you ever had high blood pressure or hypertension? If yes, give details.", "type": "details"}, {"n": 19, "text": "Do you have a history of cancer? If yes, give details and list any medications you are taking.", "type": "details"}, {"n": 20, "text": "Do you have any allergies to medications, foods, animals, chemicals, or any other substance? If yes, give details and list any medications you are taking.", "type": "details"}, {"n": 21, "text": "Have you ever had an ulcer, gallstones, internal bleeding, or any type of bowel or colon inflammation? If yes, give details.", "type": "details"}, {"n": 22, "text": "Have you ever been diagnosed with any type of hepatitis or other liver illness? If yes, give details and list any medications you are taking.", "type": "details"}, {"n": 23, "text": "Have you ever been told you had problems with your thyroid gland, been treated for, or told you need to be treated for any other type of glandular disease? If yes, give details.", "type": "details"}, {"n": 24, "text": "Do you currently have any lung diseases such as asthma, emphysema, or chronic bronchitis? If yes, give details.", "type": "details"}, {"n": 25, "text": "Have you ever had kidney stones or kidney infections, or had problems, or been told you have problems with your kidneys or bladder? If yes, give details.", "type": "details"}, {"n": 26, "text": "Do you have any of the following: arthritis, back problems, bone injuries, muscle injuries, or joint injuries? If yes, give details including any ongoing pain or disabilities.", "type": "details"}, {"n": 27, "text": "Do you take over the counter pain medications such as aspirin, Tylenol, or ibuprofen? If yes, list the medication(s) and how often you take it.", "type": "details"}, {"n": 28, "text": "Do you take over the counter digestive medications such as Tums or Maalox? If yes, list the medication(s) and how often you take it.", "type": "details"}, {"n": 29, "text": "Do you wear or need to wear glasses, contact lenses, or hearing aids? If yes, give details.", "type": "details"}, {"n": 30, "text": "When was your last dental exam?", "type": "date"}, {"n": 31, "text": "Are you in need of dental care? If yes, give details.", "type": "details"}, {"n": 32, "text": "Do you wear or need to wear dentures or other dental appliances that may require dental care? If yes, give details.", "type": "details"}, {"n": 33, "text": "Have you had any surgeries or hospitalizations due to illness or injury in the past? If yes, give details.", "type": "details"}, {"n": 34, "text": "When was the last time you saw a physician and/or psychiatrist? Please include the purpose of the visit.", "type": "date_text"}, {"n": 35, "text": "In the past seven days what types of drugs, including alcohol, have you used?", "type": "table_drugs_7d_na"}, {"n": 36, "text": "In the past year what types of drugs, including alcohol, have you used?", "type": "table_drugs_1y_na"}, {"n": 37, "text": "Do you take any prescription medications including psychiatric medications? (If yes, list type of drug and route of administration; then list prescribed medication previously consumed.)", "type": "meds_na"}, {"n": 38, "text": "Are you currently feeling down, depressed, anxious or hopeless? If yes, describe.", "type": "details"}, {"n": 39, "text": "Are you currently receiving treatment services for an emotional/psychiatric diagnosis? If yes, for what are you being treated?", "type": "details"}, {"n": 40, "text": "Over the last 2 weeks, have you felt nervous, anxious, or on edge? Did you feel unable to stop or control your worrying? If yes, describe.", "type": "details"}, {"n": 41, "text": "Over the last 2 weeks, have you had thoughts of suicide or thought that you would be better off dead? If yes, describe.", "type": "details"}, {"n": 42, "text": "Have you attempted suicide in the past two (2) years? If yes, give dates.", "type": "details"}, {"n": 43, "text": "Have you ever harmed yourself/others or thought about harming yourself/others? If yes, describe.", "type": "details"}, {"n": 44, "text": "Are you currently feeling that you\u2019re hearing voices or seeing things? If yes, describe.", "type": "details"}, {"n": 45, "text": "Have you ever been in a relationship where your partner has pushed or slapped you? If yes, describe.", "type": "details"}, {"n": 46, "text": "Have you received alcoholism or drug abuse recovery treatment services in the past? If yes, give details (type, facility, dates, completed).", "type": "table_treatment_na"}, {"n": 47, "text": "Have you ever been treated for withdrawal symptoms? If yes, state dates treated and list any medications prescribed.", "type": "details"}];
+
+const STORAGE_KEY = "healthData_v1";
+
+function todayMMDDYYYY(){
+  const d = new Date();
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const dd = String(d.getDate()).padStart(2,'0');
+  const yy = d.getFullYear();
+  return `${mm}/${dd}/${yy}`;
+}
+
+function loadState(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw) return {
+    meta:{name:"",dob:"",date:todayMMDDYYYY()},
+    answers:{},
+    cursor:0,
+      started:false
+  };
+  try {
+    const s = JSON.parse(raw);
+    if(!s.meta) s.meta = {name:"",dob:"",date:todayMMDDYYYY()};
+    if(!s.answers) s.answers = {};
+    if(typeof s.cursor !== "number") s.cursor = 0;
+    return s;
+  } catch(e) {
+    return {
+      meta:{name:"",dob:"",date:todayMMDDYYYY()},
+      answers:{},
+      cursor:0
+    };
+  }
+}
+
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function setYesNo(n, val){
+  if(!state.answers[n]) state.answers[n] = {};
+  state.answers[n].yn = val; // "Yes" | "No"
+  saveState();
+}
+
+function setNA(n, val){
+  if(!state.answers[n]) state.answers[n] = {};
+  state.answers[n].na = !!val;
+  saveState();
+}
+
+function getAns(n){ return state.answers[n] || {}; }
+
+function pill(label, selected, onClick){
+  const d = document.createElement("div");
+  d.className = "pill" + (selected ? " sel" : "");
+  d.textContent = label;
+  d.onclick = onClick;
+  return d;
+}
+
+function renderFollow(q){
+  const follow = document.getElementById("follow");
+  follow.innerHTML = "";
+  const a = getAns(q.n);
+
+  // date questions (no Yes/No)
+  if(q.type === "date"){
+    const row = document.createElement("div");
+    row.className = "dateRow";
+
+    const d = document.createElement("input");
+    d.type = "date";
+    d.value = a.date || "";
+    d.oninput = ()=>{ if(!state.answers[q.n]) state.answers[q.n] = {}; state.answers[q.n].date = d.value; state.answers[q.n].unknown = false; saveState(); };
+
+    const dont = document.createElement("button");
+    dont.className = "ghostSmall";
+    dont.type = "button";
+    dont.textContent = a.unknown ? "I don’t remember ✓" : "I don’t remember";
+    dont.onclick = ()=>{ if(!state.answers[q.n]) state.answers[q.n] = {}; state.answers[q.n].unknown = !state.answers[q.n].unknown; if(state.answers[q.n].unknown) state.answers[q.n].date=""; saveState(); render(); };
+
+    row.appendChild(d);
+    row.appendChild(dont);
+    follow.appendChild(row);
+    return;
+  }
+
+  if(q.type === "date_text"){
+    const row = document.createElement("div");
+    row.className = "dateRow";
+
+    const d = document.createElement("input");
+    d.type = "date";
+    d.value = a.date || "";
+    d.oninput = ()=>{ if(!state.answers[q.n]) state.answers[q.n] = {}; state.answers[q.n].date = d.value; state.answers[q.n].unknown = false; saveState(); };
+
+    const dont = document.createElement("button");
+    dont.className = "ghostSmall";
+    dont.type = "button";
+    dont.textContent = a.unknown ? "I don’t remember ✓" : "I don’t remember";
+    dont.onclick = ()=>{ if(!state.answers[q.n]) state.answers[q.n] = {}; state.answers[q.n].unknown = !state.answers[q.n].unknown; if(state.answers[q.n].unknown) state.answers[q.n].date=""; saveState(); render(); };
+
+    row.appendChild(d);
+    row.appendChild(dont);
+    follow.appendChild(row);
+
+    const ta = document.createElement("textarea");
+    ta.placeholder = "Purpose of visit / details...";
+    ta.value = a.details || "";
+    ta.oninput = ()=>{ if(!state.answers[q.n]) state.answers[q.n] = {}; state.answers[q.n].details = ta.value; saveState(); };
+    follow.appendChild(ta);
+    return;
+  }
+
+  // table questions with N/A toggle
+  const isTableNA = ["table_drugs_7d_na","table_drugs_1y_na","meds_na","table_treatment_na"].includes(q.type);
+  if(isTableNA){
+    if(a.na===true) return;
+    // fall through to table render below
+  } else {
+    if(a.yn !== "Yes") return;
+  }
+
+  if(q.type === "details") {
+    const ta = document.createElement("textarea");
+    ta.placeholder = "If yes, please give details...";
+    ta.value = a.details || "";
+    ta.oninput = () => {
+      state.answers[q.n].details = ta.value;
+      saveState();
+    };
+    follow.appendChild(ta);
+    return;
+  }
+
+  function addSimpleTable(title, cols, rowsKey){
+    const h = document.createElement("div");
+    h.style.marginTop = "10px";
+    h.style.fontWeight = "700";
+    h.textContent = title;
+    follow.appendChild(h);
+
+    const t = document.createElement("table");
+    const thead = document.createElement("thead");
+    const trh = document.createElement("tr");
+    cols.forEach(c=>{
+      const th = document.createElement("th");
+      th.textContent = c;
+      trh.appendChild(th);
+    });
+    thead.appendChild(trh);
+    t.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    const rows = (a[rowsKey] || []);
+    rows.forEach((row, idx)=>{
+      const tr = document.createElement("tr");
+      cols.forEach((c, cidx)=>{
+        const td = document.createElement("td");
+        const inp = document.createElement("input");
+        inp.style.width = "100%";
+        inp.style.padding = "8px 10px";
+        inp.style.border = "1px solid var(--border)";
+        inp.style.borderRadius = "10px";
+        inp.value = row[cidx] || "";
+        inp.oninput = () => {
+          if(!state.answers[q.n][rowsKey]) state.answers[q.n][rowsKey] = [];
+          if(!state.answers[q.n][rowsKey][idx]) state.answers[q.n][rowsKey][idx] = [];
+          state.answers[q.n][rowsKey][idx][cidx] = inp.value;
+          saveState();
+        };
+        td.appendChild(inp);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    t.appendChild(tbody);
+    follow.appendChild(t);
+
+    const addBtn = document.createElement("button");
+    addBtn.className = "add";
+    addBtn.textContent = "Add row";
+    addBtn.onclick = () => {
+      if(!state.answers[q.n]) state.answers[q.n] = {};
+      if(state.answers[q.n].na===true) state.answers[q.n].na = false;
+      if(!state.answers[q.n][rowsKey]) state.answers[q.n][rowsKey] = [];
+      state.answers[q.n][rowsKey].push(cols.map(()=> ""));
+      saveState();
+      render();
+    };
+    follow.appendChild(addBtn);
+  }
+
+  if(q.type === "table_drugs_7d" || q.type === "table_drugs_7d_na") {
+    addSimpleTable("Type of Drug / Route of Administration", ["Type of Drug", "Route of Administration"], "rows");
+    return;
+  }
+
+  if(q.type === "table_drugs_1y" || q.type === "table_drugs_1y_na") {
+    addSimpleTable("Type of Drug / Route of Administration", ["Type of Drug", "Route of Administration"], "rows");
+    return;
+  }
+
+  if(q.type === "table_treatment" || q.type === "table_treatment_na") {
+    addSimpleTable("Previous Recovery Treatment", ["Type (Outpatient/Residential/Detox)", "Facility Name", "Dates", "Completed (Yes/No)"], "rows");
+    return;
+  }
+
+  if(q.type === "meds" || q.type === "meds_na") {
+    addSimpleTable("37.A Medications currently taken (Type / Route)", ["Type of Drug", "Route of Administration"], "rowsA");
+
+    const h2 = document.createElement("div");
+    h2.style.marginTop = "14px";
+    h2.style.fontWeight = "700";
+    h2.textContent = "37.B Prescribed medication previously consumed";
+    follow.appendChild(h2);
+
+    // 37B table
+    const cols = ["Current (Y/N)", "Drug name", "Dose/Frequency", "Benefit/Side Effects", "Prescribed by", "Rx Compliant (Y/N)"];
+    const t = document.createElement("table");
+    const thead = document.createElement("thead");
+    const trh = document.createElement("tr");
+    cols.forEach(c=>{
+      const th=document.createElement("th"); th.textContent=c; trh.appendChild(th);
+    });
+    thead.appendChild(trh);
+    t.appendChild(thead);
+    const tbody = document.createElement("tbody");
+
+    const rows = (a.rowsB || []);
+    rows.forEach((row, idx)=>{
+      const tr=document.createElement("tr");
+      cols.forEach((c, cidx)=>{
+        const td=document.createElement("td");
+        const inp=document.createElement("input");
+        inp.style.width="100%";
+        inp.style.padding="8px 10px";
+        inp.style.border="1px solid var(--border)";
+        inp.style.borderRadius="10px";
+        inp.value = row[cidx] || "";
+        inp.oninput = ()=>{
+          if(!state.answers[q.n].rowsB) state.answers[q.n].rowsB = [];
+          if(!state.answers[q.n].rowsB[idx]) state.answers[q.n].rowsB[idx] = [];
+          state.answers[q.n].rowsB[idx][cidx] = inp.value;
+          saveState();
+        };
+        td.appendChild(inp);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    t.appendChild(tbody);
+    follow.appendChild(t);
+
+    const addBtn = document.createElement("button");
+    addBtn.className = "add";
+    addBtn.textContent = "Add medication";
+    addBtn.onclick = () => {
+      if(!state.answers[q.n].rowsB) state.answers[q.n].rowsB = [];
+      state.answers[q.n].rowsB.push(cols.map(()=> ""));
+      saveState();
+      render();
+    };
+    follow.appendChild(addBtn);
+
+    return;
+  }
+}
+
+function render(){
+  const total = QUESTIONS.length;
+  document.getElementById("pTotal").textContent = total;
+
+  const q = QUESTIONS[state.cursor];
+  document.getElementById("pNow").textContent = (state.cursor + 1);
+  document.getElementById("barFill").style.width = Math.round(((state.cursor+1)/total)*100) + "%";
+  document.getElementById("qNo").textContent = "Question " + q.n;
+  document.getElementById("qText").textContent = q.text;
+
+  // answer controls
+  const a = getAns(q.n);
+  const yn = document.getElementById("ynRow");
+  yn.innerHTML = "";
+
+  const isDate = (q.type === "date" || q.type === "date_text");
+  const isTableNA = ["table_drugs_7d_na","table_drugs_1y_na","meds_na","table_treatment_na"].includes(q.type);
+
+  if(isDate){
+    yn.style.display = "none";
+  } else if(isTableNA){
+    yn.style.display = "";
+    yn.appendChild(pill("N/A", a.na===true, ()=>{ setNA(q.n, !a.na); render(); }));
+  } else {
+    yn.style.display = "";
+    yn.appendChild(pill("Yes", a.yn==="Yes", ()=>{ setYesNo(q.n,"Yes"); render(); }));
+    yn.appendChild(pill("No",  a.yn==="No",  ()=>{ setYesNo(q.n,"No"); render(); }));
+    if(q.allowNA){
+      yn.appendChild(pill("N/A", a.yn==="N/A", ()=>{ setYesNo(q.n,"N/A"); render(); }));
+    }
+  }
+
+  renderFollow(q);
+
+  document.getElementById("btnPrev").textContent = (state.cursor===0) ? "Back to SNAP" : "Previous";
+  document.getElementById("btnNext").textContent = (state.cursor===total-1) ? "Finish" : "Next";
+}
+
+function requireAnswer(){
+  const q = QUESTIONS[state.cursor];
+  const a = getAns(q.n);
+
+  const isDate = (q.type === "date" || q.type === "date_text");
+  const isTableNA = ["table_drugs_7d_na","table_drugs_1y_na","meds_na","table_treatment_na"].includes(q.type);
+
+  if(isDate){
+    if(a.unknown) return true;
+    if(a.date && String(a.date).trim()) return true;
+    alert("Please pick a date or choose “I don’t remember.”");
+    return false;
+  }
+
+  if(isTableNA){
+    if(a.na===true) return true;
+    const rows = a.rows || a.rowsA || a.rowsB || [];
+    if((rows || []).length) return true;
+    alert("Please fill at least one row or choose N/A.");
+    return false;
+  }
+
+  if(!a.yn){
+    alert("Please choose Yes or No.");
+    return false;
+  }
+  return true;
+}
+
+let state = loadState();
+
+function showIntro(){
+  document.getElementById("intro").style.display = "block";
+  document.getElementById("questionArea").style.display = "none";
+}
+function showQuestions(){
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("questionArea").style.display = "block";
+}
+
+// Always show the intro page first (even if prior answers exist).
+showIntro();
+// If returning, show "Continue" so it feels like a first page instead of skipping ahead.
+try{ document.getElementById("btnStart").textContent = state.started ? "Continue" : "Start"; }catch(e){}
+
+
+document.getElementById("btnStart").addEventListener("click", ()=>{
+  state.started = true;
+  saveState();
+  showQuestions();
+  render();
+});
+
+
+
+document.getElementById("btnPrev").onclick = ()=>{
+  if(state.cursor===0){
+    saveState();
+    window.location.href = "SNAP.html";
+    return;
+  }
+  saveState();
+  state.cursor = Math.max(0, state.cursor-1);
+  saveState();
+  render();
+};
+
+document.getElementById("btnSave").onclick = ()=>{
+  saveState();
+  alert("Saved.");
+};
+
+document.getElementById("btnNext").onclick = ()=>{
+  // Allow continuing even if unanswered
+  saveState();
+  if(state.cursor === QUESTIONS.length - 1){
+    // done
+    state.cursor = QUESTIONS.length - 1;
+    saveState();
+    localStorage.setItem("healthComplete", "true");
+    // carry forward legal name (helps signature autofill even if storage origin changes)
+    let legalName = "";
+    try {
+      const raw = localStorage.getItem("intakeData_v1");
+      if (raw) {
+        const obj = JSON.parse(raw);
+        const f = (obj && obj.fields) ? obj.fields : {};
+        legalName = (f["s5::Full legal name"] || "").trim();
+        if (!legalName) {
+          // robust scan
+          for (const [k,v] of Object.entries(f)) {
+            if (String(k).toLowerCase().endsWith("::full legal name")) { legalName = String(v||"").trim(); break; }
+          }
+        }
+      }
+    } catch(e) {}
+    const qs = legalName ? ("?legalName=" + encodeURIComponent(legalName)) : "";
+    window.location.href = "begin.html" + qs;
+    return;
+  }
+  state.cursor++;
+  saveState();
+  render();
+};
+
+if(state.started){ showQuestions(); render(); } else { showIntro(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCADD Intake Submission</title>
+
+<style>
+:root{
+  --bg:#f5f6f8;
+  --card:#fff;
+  --line:#e6e6e6;
+  --text:#111;
+  --muted:#666;
+  --accent:#0b5fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  padding:14px 16px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+header .title{
+  font-weight:900;
+  font-size:18px;
+}
+header .status{
+  margin-left:auto;
+  font-size:12px;
+  color:var(--muted);
+}
+button{
+  padding:8px 12px;
+  border:1px solid #ccc;
+  border-radius:10px;
+  background:#fff;
+  cursor:pointer;
+  font-weight:700;
+}
+.wrap{
+  display:grid;
+  grid-template-columns:360px 1fr;
+  height:calc(100vh - 54px);
+}
+.left{
+  background:#fff;
+  border-right:1px solid var(--line);
+  overflow:auto;
+}
+.right{
+  padding:16px;
+  overflow:auto;
+}
+
+/* list items */
+.item{
+  padding:12px 14px;
+  border-bottom:1px solid #eee;
+  cursor:pointer;
+}
+.item:hover{background:#f2f2f2}
+.item .name{font-weight:900}
+.item .meta{font-size:12px;color:var(--muted);margin-top:4px}
+.active{background:#eef6ff}
+
+/* patient header block */
+.patientTop{
+  max-width:900px;
+  margin-bottom:12px;
+}
+.patientTop .card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px 16px;
+}
+.patientTop .row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.badge{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding:6px 10px;
+  border:1px solid #ddd;
+  border-radius:999px;
+  background:#fafafa;
+  font-size:12px;
+}
+.badge strong{font-weight:900}
+.subList{
+  margin-top:10px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.subLink{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px 12px;
+  border:1px solid #e7e7e7;
+  border-radius:12px;
+  background:#fff;
+  cursor:pointer;
+}
+.subLink:hover{background:#f5f5f5}
+.subLink .sid{font-weight:900}
+.subLink .small{margin-left:auto}
+
+/* page */
+.printBar{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-bottom:12px;
+}
+.page{
+  max-width:900px;
+}
+.sheet{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+.sheetHeader{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:16px 16px 12px;
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  min-width:0;
+}
+.brand img{
+  width:54px;
+  height:54px;
+  object-fit:contain;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#fff;
+}
+.brandText{
+  min-width:0;
+}
+.brandText .org{
+  font-weight:1000;
+  font-size:18px;
+  line-height:1.1;
+}
+.brandText .sub{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
+}
+.sheetMeta{
+  margin-left:auto;
+  text-align:right;
+  min-width:240px;
+}
+.sheetMeta .id{
+  font-weight:900;
+}
+.sheetMeta .dt{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
+}
+.section{
+  padding:14px 16px;
+  border-bottom:1px solid var(--line);
+}
+.section:last-child{border-bottom:0}
+.secTitle{
+  font-weight:1000;
+  margin:0 0 10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.secTitle::after{
+  content:"";
+  height:1px;
+  background:linear-gradient(90deg,var(--line),transparent);
+  flex:1;
+}
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.kv{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:10px;
+  padding:7px 0;
+  border-bottom:1px dashed #eee;
+}
+.kv:last-child{border-bottom:0}
+.k{font-weight:800;color:#333}
+.v{color:#111}
+.small{font-size:12px;color:var(--muted)}
+.tagRow{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.tag{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding:6px 10px;
+  border:1px solid #ddd;
+  border-radius:999px;
+  background:#fafafa;
+  font-size:12px;
+}
+.tag.yes{border-color:#b7e4c7;background:#f0fff4}
+.tag.no{border-color:#fbc4ab;background:#fff5f2}
+.sigBox{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px;
+  background:#fff;
+}
+.sigBox img{
+  width:100%;
+  max-width:520px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+}
+.sigLine{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns:1fr 220px;
+  gap:12px;
+}
+.line{
+  border-bottom:2px solid #111;
+  height:22px;
+}
+.lineLabel{
+  margin-top:6px;
+  font-size:12px;
+  color:var(--muted);
+}
+pre{
+  display:none;
+  background:#111;
+  color:#eee;
+  padding:12px;
+  border-radius:12px;
+  white-space:pre-wrap;
+  word-break:break-word;
+  border:1px solid #333;
+  max-width:900px;
+}
+.mutedBox{
+  border:1px dashed #cfcfcf;
+  border-radius:12px;
+  padding:10px 12px;
+  color:var(--muted);
+  background:#fff;
+}
+
+/* PRINT */
+@media print{
+  body{background:#fff}
+  header,.left,.printBar,.rawToggleRow,.patientTop{display:none !important}
+  .wrap{grid-template-columns:1fr;height:auto}
+  .right{padding:0}
+  .page{max-width:none}
+  .sheet{border:0;border-radius:0}
+  .section{break-inside:avoid-page}
+  .grid2{grid-template-columns:1fr 1fr}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="title">Intake Admin</div>
+  <button id="btnMode">Patients view</button>
+  <button id="btnRaw">Show raw</button>
+  <button id="btnRefresh">Refresh</button>
+  <button id="btnPrint">🖨️ Print / Save PDF</button>
+  <div class="status" id="status"></div>
+</header>
+
+<div class="wrap">
+
+  <div class="left" id="list"></div>
+
+  <div class="right">
+    <div class="printBar">
+      <button id="btnPrint2">🖨️ Print / Save PDF</button>
+      <div class="small" id="selectedPath"></div>
+    </div>
+
+    <div class="patientTop" id="patientTop" style="display:none"></div>
+
+    <div class="page" id="content"></div>
+
+    <div class="rawToggleRow small" style="margin:10px 0 6px;">Raw payload (for IT only):</div>
+    <pre id="raw"></pre>
+  </div>
+
+</div>
+
+<script>
+const listEl = document.getElementById("list");
+const contentEl = document.getElementById("content");
+const patientTopEl = document.getElementById("patientTop");
+const rawEl = document.getElementById("raw");
+const statusEl = document.getElementById("status");
+const selectedPathEl = document.getElementById("selectedPath");
+
+document.getElementById("btnRefresh").onclick = () => refresh();
+document.getElementById("btnRaw").onclick = () => toggleRaw();
+document.getElementById("btnPrint").onclick = () => printPacket();
+document.getElementById("btnPrint2").onclick = () => printPacket();
+document.getElementById("btnMode").onclick = () => toggleMode();
+
+let mode = "submissions"; // "submissions" or "patients"
+let currentRecord = null;
+
+function toggleMode(){
+  mode = (mode === "submissions") ? "patients" : "submissions";
+  document.getElementById("btnMode").textContent = (mode === "submissions") ? "Patients view" : "Submissions view";
+  refresh();
+}
+
+function toggleRaw(){
+  rawEl.style.display = (rawEl.style.display === "block") ? "none" : "block";
+  document.getElementById("btnRaw").textContent = (rawEl.style.display === "block") ? "Hide raw" : "Show raw";
+}
+
+function fmtISO(iso){
+  try { return new Date(iso).toLocaleString(); } catch { return iso || ""; }
+}
+function safe(x){
+  if (x === null || x === undefined) return "";
+  return String(x);
+}
+function prettifyKey(k){
+  return String(k)
+    .replace(/^s\d+::\s*/,"")
+    .replace(/^s\d+::/,"")
+    .trim();
+}
+
+function groupIntakeFields(fields){
+  const groups = {
+    "Patient Info": [],
+    "Address": [],
+    "Contact": [],
+    "Emergency Contact": [],
+    "Other": []
+  };
+
+  for (const [k, v] of Object.entries(fields || {})){
+    if (v === "" || v === null || v === undefined) continue;
+    const label = prettifyKey(k);
+    const low = label.toLowerCase();
+
+    if (low.includes("legal name")) groups["Patient Info"].push([label, v]);
+    else if (low.includes("street") || low.includes("city") || low.includes("zip")) groups["Address"].push([label, v]);
+    else if (low.includes("phone") || low.includes("email")) groups["Contact"].push([label, v]);
+    else if (low === "full name" || low.includes("relationship") || (low === "address" && !low.includes("street"))) {
+      groups["Emergency Contact"].push([label, v]);
+    } else {
+      groups["Other"].push([label, v]);
+    }
+  }
+
+  for (const key of Object.keys(groups)){
+    if (!groups[key].length) delete groups[key];
+  }
+  return groups;
+}
+
+function pickNotableMedical(medical){
+  const notable = [];
+  const answers = medical?.answers || {};
+  for (const [q, a] of Object.entries(answers)){
+    if (!a) continue;
+    if (a.details) notable.push(`Q${q}: ${a.details}`);
+    if (a.rows && Array.isArray(a.rows)) notable.push(`Q${q}: ${a.rows.map(r => r.join(" / ")).join("; ")}`);
+    if (a.rowsA && Array.isArray(a.rowsA)) notable.push(`Q${q}: ${a.rowsA.map(r => r.join(" / ")).join("; ")}`);
+    if (a.unknown) notable.push(`Q${q}: Unknown date`);
+  }
+  return notable;
+}
+
+function kv(k, v){
+  return `
+    <div class="kv">
+      <div class="k">${safe(k)}</div>
+      <div class="v">${safe(v)}</div>
+    </div>
+  `;
+}
+
+function renderClientInfo(intake){
+  const fields = intake?.fields || {};
+  const radios = intake?.radios || {};
+  const grouped = groupIntakeFields(fields);
+
+  const blocks = Object.entries(grouped).map(([name, rows]) => {
+    const inner = rows.map(([k,v]) => kv(k, v)).join("");
+    return `<div class="sheet" style="border:0;border-radius:0;overflow:visible;margin:0">
+      <div class="mutedBox" style="border-style:solid;border-color:var(--line);background:#fff">
+        <div style="font-weight:900;margin-bottom:8px">${safe(name)}</div>
+        ${inner || `<div class="small">(none)</div>`}
+      </div>
+    </div>`;
+  }).join("");
+
+  const radioRows = Object.entries(radios || {})
+    .filter(([_,v]) => v !== "" && v !== null && v !== undefined)
+    .map(([k,v]) => kv(k, v)).join("");
+
+  return `
+    <div class="section">
+      <div class="secTitle">Client Information</div>
+      <div class="grid2">
+        <div>
+          ${blocks || `<div class="mutedBox">No intake fields found.</div>`}
+        </div>
+        <div>
+          <div class="mutedBox" style="border-style:solid;border-color:var(--line);background:#fff">
+            <div style="font-weight:900;margin-bottom:8px">Selections</div>
+            ${radioRows || `<div class="small">(none)</div>`}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSNAP(snap){
+  const strengths = (snap?.strengths || []).join(", ");
+  const needs = (snap?.needs || []).join(", ");
+  const abilities = (snap?.abilities || []).join(", ");
+  const prefs = (snap?.preferences || []).join(", ");
+
+  return `
+    <div class="section">
+      <div class="secTitle">SNAP</div>
+      ${kv("Strengths", strengths)}
+      ${kv("Needs", needs)}
+      ${kv("Abilities", abilities)}
+      ${kv("Preferences", prefs)}
+    </div>
+  `;
+}
+
+function renderMedical(medical){
+  if (!medical?.meta){
+    return `
+      <div class="section">
+        <div class="secTitle">Medical</div>
+        <div class="mutedBox">No medical section found in this submission.</div>
+      </div>
+    `;
+  }
+
+  const notable = pickNotableMedical(medical);
+  return `
+    <div class="section">
+      <div class="secTitle">Medical Summary</div>
+      ${kv("Date", medical.meta.date || "")}
+      ${kv("Notable entries", notable.length ? notable.join("<br>") : "(none)")}
+      <div class="small" style="margin-top:8px">Note: For demo clarity this view highlights detailed responses, lists, and unknown dates rather than every “No”.</div>
+    </div>
+  `;
+}
+
+function renderConsents(consents){
+  const events = consents?.events || [];
+  const byForm = consents?.dataByForm || {};
+  const byFormEntries = Object.entries(byForm);
+
+  const eventRows = events.length
+    ? events.map(e => kv(e.formId, `Acknowledged: ${fmtISO(e.acknowledgedAt)}`)).join("")
+    : `<div class="mutedBox">No consent events found.</div>`;
+
+  const pills = byFormEntries.length
+    ? `<div class="tagRow">` + byFormEntries.map(([k,v]) => {
+        const ack = v?.fields?.acknowledged === true ||
+                    v?.fields?.acknowledgedClient === true ||
+                    v?.fields?.acknowledgedProgram === true;
+        const name = String(k).replace(/Data_v1$/,"");
+        return `<span class="tag ${ack ? "yes" : "no"}">${safe(name)}: ${ack ? "Yes" : "No"}</span>`;
+      }).join("") + `</div>`
+    : `<div class="mutedBox">No per-form consent details found.</div>`;
+
+  return `
+    <div class="section">
+      <div class="secTitle">Consents</div>
+      <div class="grid2">
+        <div>
+          <div class="small" style="margin-bottom:6px">Event timeline</div>
+          ${eventRows}
+        </div>
+        <div>
+          <div class="small" style="margin-bottom:6px">By-form checklist</div>
+          ${pills}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSignature(signature, patientName){
+  if (!signature?.dataUrl || !String(signature.dataUrl).startsWith("data:image/")){
+    return `
+      <div class="section">
+        <div class="secTitle">Signature</div>
+        <div class="mutedBox">No signature image found in this submission.</div>
+      </div>
+    `;
+  }
+
+  const capturedAt = signature.capturedAt || "";
+  return `
+    <div class="section">
+      <div class="secTitle">Signature</div>
+      <div class="sigBox">
+        <div class="small">Captured: ${safe(capturedAt)}${patientName ? ` | Patient: ${safe(patientName)}` : ""}</div>
+        <div style="height:10px"></div>
+        <img src="${signature.dataUrl}" alt="Signature">
+        <div class="sigLine">
+          <div>
+            <div class="line"></div>
+            <div class="lineLabel">Patient Signature</div>
+          </div>
+          <div>
+            <div class="line"></div>
+            <div class="lineLabel">Date</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function render(record, pathname){
+  currentRecord = record;
+
+  const d = record?.data || {};
+  const patient = d.patient || {};
+  const meta = d.meta || {};
+  const sections = d.sections || {};
+  const intake = sections.intake || {};
+  const snap = sections.snap || {};
+  const medical = sections.medical || {};
+  const signature = d.signature || {};
+  const consents = d.consents || {};
+
+  rawEl.textContent = JSON.stringify(record, null, 2);
+
+  const patientName = patient.fullName || "";
+  const submittedAt = fmtISO(record.createdAt);
+
+  const logoCandidates = [
+    "logo.svg",
+    "assets/logo.svg",
+    "assets/logo.png",
+    "assets/img/logo.svg",
+    "assets/img/logo.png"
+  ];
+
+  const logoHTML = logoCandidates.map(src =>
+    `<img src="${src}" alt="NCADD Logo" onerror="this.style.display='none'">`
+  ).join("");
+
+  const headerHTML = `
+    <div class="sheet">
+      <div class="sheetHeader">
+        <div class="brand">
+          <div>${logoHTML}</div>
+          <div class="brandText">
+            <div class="org">NCADD Intake Submission</div>
+            <div class="sub">Demonstration view. Storage: Vercel Blob (temporary). Future: Azure OneDrive/Blob (secured).</div>
+          </div>
+        </div>
+        <div class="sheetMeta">
+          <div class="id">Submission ID: ${safe(record.id || record.submissionId || "")}</div>
+          <div class="dt">Submitted: ${safe(submittedAt)}</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="secTitle">Overview</div>
+        <div class="grid2">
+          <div>
+            ${kv("Patient name", patientName)}
+            ${kv("DOB", patient.dob || "")}
+            ${kv("Phone", patient.phone || "")}
+          </div>
+          <div>
+            ${kv("App version", meta.appVersion || "")}
+            ${kv("Submitted from", meta.href || "")}
+            ${kv("User agent", meta.userAgent || "")}
+          </div>
+        </div>
+      </div>
+
+      ${renderClientInfo(intake)}
+      ${renderSNAP(snap)}
+      ${renderMedical(medical)}
+      ${renderConsents(consents)}
+      ${renderSignature(signature, patientName)}
+
+      <div class="section">
+        <div class="secTitle">Technical Reference</div>
+        <div class="small">Storage pathname</div>
+        <div class="mutedBox">${safe(pathname || "")}</div>
+      </div>
+    </div>
+  `;
+
+  contentEl.innerHTML = headerHTML;
+}
+
+function printPacket(){
+  if (!currentRecord){
+    window.print();
+    return;
+  }
+
+  const d = currentRecord.data || {};
+  const patient = d.patient || {};
+  const name = (patient.fullName || "Unknown").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "_");
+  const dt = (currentRecord.createdAt ? new Date(currentRecord.createdAt) : new Date());
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth()+1).padStart(2,"0");
+  const day = String(dt.getDate()).padStart(2,"0");
+  const hint = `NCADD_Intake_${name}_${y}-${m}-${day}`;
+
+  const oldTitle = document.title;
+  document.title = hint;
+
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { document.title = oldTitle; }, 600);
+  }, 150);
+}
+
+function clearRight(){
+  patientTopEl.style.display = "none";
+  patientTopEl.innerHTML = "";
+  contentEl.innerHTML = `<div class="mutedBox">Select an item on the left.</div>`;
+  rawEl.textContent = "";
+  selectedPathEl.textContent = "";
+  currentRecord = null;
+}
+
+async function refresh(){
+  clearRight();
+  listEl.innerHTML = "";
+  statusEl.textContent = (mode === "patients") ? "Loading patients…" : "Loading submissions…";
+
+  if (mode === "patients") return loadPatients();
+  return loadSubmissions();
+}
+
+/* --------------------------
+   SUBMISSIONS MODE (legacy)
+-------------------------- */
+async function loadSubmissions(){
+  patientTopEl.style.display = "none";
+  let j;
+  try{
+    const r = await fetch("/api/submissions", { cache:"no-store" });
+    j = await r.json();
+  }catch(e){
+    statusEl.textContent = "Could not reach /api/submissions.";
+    return;
+  }
+
+  if (!j.ok){
+    statusEl.textContent = "Error loading submissions.";
+    return;
+  }
+
+  statusEl.textContent = "";
+  const items = j.items || [];
+
+  if (!items.length){
+    listEl.innerHTML = `<div class="item"><div class="name">No submissions yet</div><div class="meta">Submit an intake to populate this list.</div></div>`;
+    contentEl.innerHTML = `<div class="mutedBox">No submissions found yet. Submit an intake, then refresh.</div>`;
+    return;
+  }
+
+  items.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.dataset.pathname = item.pathname;
+
+    div.innerHTML = `
+      <div class="name">${item.pathname.split("/").pop()}</div>
+      <div class="meta">${item.size} bytes</div>
+    `;
+
+    div.onclick = () => loadSubmissionByPath(item.pathname, div);
+    listEl.appendChild(div);
+
+    if (idx === 0) setTimeout(() => div.click(), 50);
+  });
+}
+
+async function loadSubmissionByPath(pathname, el){
+  document.querySelectorAll(".item").forEach(x => x.classList.remove("active"));
+  if (el) el.classList.add("active");
+
+  selectedPathEl.textContent = pathname;
+  statusEl.textContent = "Loading submission…";
+
+  let j;
+  try{
+    const r = await fetch("/api/submission?pathname=" + encodeURIComponent(pathname), { cache:"no-store" });
+    j = await r.json();
+  }catch(e){
+    statusEl.textContent = "Could not reach /api/submission.";
+    return;
+  }
+
+  if (!j.ok){
+    statusEl.textContent = "Error loading that submission.";
+    return;
+  }
+
+  statusEl.textContent = "";
+  patientTopEl.style.display = "none";
+  render(j.submission, pathname);
+}
+
+/* --------------------------
+   PATIENTS MODE (chart view)
+-------------------------- */
+async function loadPatients(){
+  let j;
+  try{
+    const r = await fetch("/api/patients", { cache:"no-store" });
+    j = await r.json();
+  }catch(e){
+    statusEl.textContent = "Could not reach /api/patients.";
+    return;
+  }
+
+  if (!j.ok){
+    statusEl.textContent = "Error loading patients.";
+    return;
+  }
+
+  statusEl.textContent = "";
+  const patients = j.patients || [];
+
+  if (!patients.length){
+    listEl.innerHTML = `<div class="item"><div class="name">No patients yet</div><div class="meta">Submit an intake to create a patient chart.</div></div>`;
+    contentEl.innerHTML = `<div class="mutedBox">No patient charts found yet.</div>`;
+    return;
+  }
+
+  patients.forEach((p, idx) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.dataset.patientGuid = p.patientGuid;
+
+    const display = p.displayName || `Patient ${String(p.patientGuid || "").slice(-6).toUpperCase()}`;
+    div.innerHTML = `
+      <div class="name">${display}</div>
+      <div class="meta">Last: ${fmtISO(p.lastSubmissionAt)} • ${safe(p.location || "Unknown")} • ${safe(p.preferredLanguage || "Unknown")}</div>
+    `;
+
+    div.onclick = () => loadPatientChart(p.patientGuid, div);
+    listEl.appendChild(div);
+
+    if (idx === 0) setTimeout(() => div.click(), 50);
+  });
+}
+
+async function loadPatientChart(patientGuid, el){
+  document.querySelectorAll(".item").forEach(x => x.classList.remove("active"));
+  if (el) el.classList.add("active");
+
+  selectedPathEl.textContent = `patientGuid: ${patientGuid}`;
+  statusEl.textContent = "Loading patient chart…";
+
+  let j;
+  try{
+    const r = await fetch("/api/patient?patientGuid=" + encodeURIComponent(patientGuid), { cache:"no-store" });
+    j = await r.json();
+  }catch(e){
+    statusEl.textContent = "Could not reach /api/patient.";
+    return;
+  }
+
+  if (!j.ok){
+    statusEl.textContent = j.error || "Error loading patient chart.";
+    return;
+  }
+
+  statusEl.textContent = "";
+
+  // Top patient card + submissions list
+  const card = j.patientCard || {};
+  const subs = j.submissions || [];
+  const display = card.displayName || `Patient ${String(patientGuid || "").slice(-6).toUpperCase()}`;
+
+  patientTopEl.style.display = "block";
+  patientTopEl.innerHTML = `
+    <div class="card">
+      <div class="row">
+        <span class="badge"><strong>${safe(display)}</strong></span>
+        <span class="badge">GUID: <strong>${safe(patientGuid)}</strong></span>
+        <span class="badge">Location: <strong>${safe(card.location || "Unknown")}</strong></span>
+        <span class="badge">Language: <strong>${safe(card.preferredLanguage || "Unknown")}</strong></span>
+        <span class="badge">Last submission: <strong>${fmtISO(card.lastSubmissionAt)}</strong></span>
+      </div>
+
+      <div class="subList">
+        ${(subs.length ? subs : []).map(s => `
+          <div class="subLink" data-path="${safe(s.pathname)}">
+            <div class="sid">${safe(s.submissionId)}</div>
+            <div class="small">${fmtISO(s.uploadedAt)}</div>
+          </div>
+        `).join("") || `<div class="mutedBox">No submissions found for this patient.</div>`}
+      </div>
+      <div class="small" style="margin-top:10px">Tip: click a submission to render the full packet below.</div>
+    </div>
+  `;
+
+  // click handlers for each submission row
+  patientTopEl.querySelectorAll(".subLink").forEach(node => {
+    node.onclick = () => loadSubmissionByPath(node.getAttribute("data-path"), null);
+  });
+
+  // Render latest submission automatically (this is the missing piece)
+  const latest = j.latestSubmission?.intake;
+  const latestPath = subs?.[subs.length - 1]?.pathname || subs?.[0]?.pathname || "";
+  if (latest) {
+    render(latest, latestPath);
+    selectedPathEl.textContent = latestPath ? latestPath : `patientGuid: ${patientGuid} (latest)`;
+  } else {
+    contentEl.innerHTML = `<div class="mutedBox">Patient loaded, but no latest submission payload was returned.</div>`;
+  }
+}
+
+refresh();
+</script>
+
+</body>
+</html>

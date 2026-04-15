@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Authorization (Plaud Device)</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 18px;
+    margin: 8px 0 8px;
+    line-height: 1.25;
+  }
+  .divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 16px 0;
+  }
+  .scrollbox {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    height: 320px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .scrollbox b { font-weight: 700; }
+  .scrollbox ul { margin: 8px 0 0 18px; padding: 0; }
+  .scrollbox li { margin: 6px 0; }
+  .sectionHead { margin: 10px 0 6px; font-weight: 700; }
+  .check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  .sig {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .sig-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .sig-box {
+    height: 70px;
+    border: 1px dashed #9ca3af;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+  .field {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .disabled {
+    background: #eef0f3;
+    color: #9ca3af;
+  }
+  .btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .legal {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.35;
+    margin-top: 14px;
+  }
+  .choiceRow {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .choiceRow label {
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin: 10px 0;
+  }
+  .line {
+    display:block;
+    height: 36px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background:#fff;
+  }
+
+
+/* App logo */
+.app-logo-wrap{display:flex;justify-content:center;align-items:center;padding:16px 12px 0;}
+.app-logo{width:min(340px, 80vw);height:auto;display:block;}
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+  <div class="app-logo-wrap"><img src="logo.svg" alt="NCADD Logo" class="app-logo"></div>
+
+<div class="wrap">
+
+
+<h1>Authorization for Use of Artificial Intelligence Technology in the Course of SUD Treatment (Plaud AI Device)</h1>
+
+<div class="scrollbox">
+  <div class="sectionHead">Purpose</div>
+  NCADD-SFV uses Plaud AI devices (audio recording pins) as a tool to assist clinical staff in documenting accurate and timely progress notes for the outpatient program.
+  This authorization allows NCADD-SFV staff to use Plaud AI devices during clinical sessions.
+
+  <div class="sectionHead">Information to be recorded</div>
+  The Plaud AI device may capture spoken clinical discussions between patient and authorized NCADD-SFV staff for the sole purpose of generating written progress notes.
+  Recordings will:
+  <ul>
+    <li>Be securely transferred to NCADD-SFV’s electronic health record system.</li>
+    <li>Be used only for progress note creation and not retained beyond necessary documentation processes.</li>
+    <li>Be deleted once the progress note has been completed.</li>
+  </ul>
+
+  <div class="sectionHead">Recipients</div>
+  The information recorded using Plaud AI devices will be accessed only by:
+  <ul>
+    <li>Authorized NCADD-SFV clinical and administrative staff.</li>
+    <li>Authorized third-party vendors contracted to provide transcription or technical support services under HIPAA-compliant Business Associate Agreements.</li>
+  </ul>
+
+  <div class="sectionHead">Patient rights & disclosures</div>
+  <ul>
+    <li>Participation is voluntary. Patient may refuse or revoke this authorization at any time by submitting a written request to NCADD-SFV’s Clinical Program Supervisor.</li>
+    <li>Refusal to sign will not impact patient ability to receive services from NCADD-SFV.</li>
+    <li>Recordings are used solely for documentation purposes and are not part of patient permanent health record.</li>
+    <li>Plaud AI devices and associated processes comply with HIPAA and 42 CFR Part 2 confidentiality requirements.</li>
+  </ul>
+
+  <div class="sectionHead">Acknowledgement</div>
+  By signing below, patient acknowledges having read and understood this authorization and agrees to allow NCADD-SFV to use Plaud AI devices for documenting progress notes.
+</div>
+
+<div style="background: #fff; border: 1px solid #d1d5db; border-radius: 10px; padding: 16px; margin: 16px 0;">
+  <div style="font-weight: 700; margin-bottom: 8px; font-size: 15px;">Expiration</div>
+  <div style="margin-bottom: 8px; font-size: 14px;">This authorization will expire:</div>
+  <div class="choiceRow">
+    <label><input type="radio" name="exp" value="12months" /> 12 months from the date signed</label>
+    <label><input type="radio" name="exp" value="termination" /> Upon termination of treatment</label>
+    <label><input type="radio" name="exp" value="other" /> Other:</label>
+    <input type="text" id="expOther" class="field" placeholder="Specify other expiration" style="margin-top: 8px;" />
+  </div>
+</div>
+
+<div class="check">
+  <input type="checkbox" id="ack">
+  <div>
+    I acknowledge that I have read and understand this authorization.
+  </div>
+</div>
+
+<div class="sig">
+  <div class="sig-label">Patient Signature</div>
+  <img id="sigImage" style="max-width:100%; height:70px; border:1px dashed #9ca3af; border-radius:6px; background:#fff; display:block;" />
+</div>
+
+<div class="row">
+  <input type="text" id="patientName" class="field" placeholder="Printed Name" />
+  <input type="text" id="todayDate" class="field" placeholder="Date" />
+</div>
+
+<div class="divider"></div>
+
+<div class="sig">
+  <div class="sig-label">Counselor Review</div>
+  <div class="sig-box disabled"></div>
+</div>
+
+<div class="row">
+  <div class="field disabled">Counselor Name</div>
+  <div class="field disabled">Date</div>
+</div>
+
+<button class="btn">Save &amp; Continue</button>
+
+<div class="legal">
+  This authorization reflects patient review and understanding. This document is not considered complete or binding until reviewed and signed by counselor.
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (getPatientName()) document.getElementById('patientName').value = getPatientName();
+  if (getCurrentDate()) document.getElementById('todayDate').value = getCurrentDate();
+  
+  // Load signature when checkbox is checked
+  const beginData = loadFormData('beginData_v1');
+  const checkbox = document.getElementById('ack');
+  const sigImage = document.getElementById('sigImage');
+  
+  checkbox.addEventListener('change', function() {
+    if (this.checked && beginData && beginData.signature) {
+      sigImage.src = beginData.signature;
+    } else {
+      sigImage.src = '';
+    }
+  });
+  
+  document.querySelector('.btn').addEventListener('click', function(e) {
+    e.preventDefault();
+
+    const patientNameValue = document.getElementById('patientName').value.trim();
+    const todayDateValue = document.getElementById('todayDate').value.trim();
+
+    // If patient does NOT acknowledge, treat as no consent and allow advancement
+    if (!checkbox.checked) {
+      saveFormData('aiData_v1', {
+        fields: {
+          patientName: patientNameValue || getPatientName() || '',
+          todayDate: todayDateValue || getCurrentDate() || '',
+          acknowledged: false
+        },
+        radios: { exp: '' }
+      });
+
+      try{ recordConsentEvent("ai"); }catch(e){ console.warn(e); }
+      navigateToPage('handbook.html');
+      return;
+    }
+
+    // If patient acknowledges, keep the existing requirements
+    if (!patientNameValue || !todayDateValue) { alert('Please fill in all fields.'); return; }
+    const expRadios = document.querySelectorAll('input[name="exp"]');
+    let expValue = '';
+    for (let radio of expRadios) { if (radio.checked) { expValue = radio.value; break; } }
+    if (!expValue) { alert('Please select an expiration option.'); return; }
+    saveFormData('aiData_v1', {fields: {patientName: patientNameValue, todayDate: todayDateValue, acknowledged: checkbox.checked}, radios: {exp: expValue}});
+    navigateToPage('handbook.html');
+  });
+});
+</script>
+</body>
+</html>

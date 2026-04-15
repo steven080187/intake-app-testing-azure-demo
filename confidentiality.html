@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentiality & Limits</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 8px 0 12px;
+    line-height: 1.25;
+  }
+  h2 {
+    font-size: 15px;
+    margin: 14px 0 6px;
+  }
+  .scrollbox {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .scrollbox ul {
+    margin: 8px 0 0 18px;
+    padding: 0;
+  }
+  .scrollbox li {
+    margin: 6px 0;
+  }
+  .check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  .sig {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .sig-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .sig-box {
+    height: 70px;
+    border: 1px dashed #9ca3af;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+  .field {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .disabled {
+    background: #eef0f3;
+    color: #9ca3af;
+  }
+  .btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .legal {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.35;
+    margin-top: 14px;
+  }
+
+
+/* App logo */
+.app-logo-wrap{display:flex;justify-content:center;align-items:center;padding:16px 12px 0;}
+.app-logo{width:min(340px, 80vw);height:auto;display:block;}
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+  <div class="app-logo-wrap"><img src="logo.svg" alt="NCADD Logo" class="app-logo"></div>
+
+<div class="wrap">
+
+
+<h1>Confidentiality & Limits of Confidentiality</h1>
+
+<div class="scrollbox">
+
+<h2>Confidentiality of Records</h2>
+Records related to participation in alcohol and drug treatment services at NCADD-SFV are protected by
+federal law and regulations, including 42 CFR Part 2. Generally, NCADD-SFV may not disclose information
+that identifies an individual as having participated in substance use disorder treatment without the
+client’s written consent.
+
+<h2>Use and Storage of Information</h2>
+NCADD-SFV maintains client records in secure electronic health record systems. Information may be
+documented electronically, including the use of secure technology to assist staff in creating accurate
+clinical documentation. Access to records is limited to authorized personnel and protected in
+accordance with federal and state confidentiality requirements.
+
+<h2>Permitted Disclosures Without Consent</h2>
+Federal law allows disclosure of confidential information without written consent only in limited
+circumstances, including:
+<ul>
+  <li>Medical emergencies</li>
+  <li>Valid court orders</li>
+  <li>Qualified personnel for research, audit, or program evaluation</li>
+</ul>
+
+<h2>Mandatory Reporting & Safety Exceptions</h2>
+Confidentiality does not apply in situations where staff are legally required to make a report under
+California law, including:
+<ul>
+  <li>Suspected child abuse or neglect</li>
+  <li>Suspected elder or dependent adult abuse</li>
+  <li>Credible threats of harm to self or others</li>
+  <li>Medical emergencies</li>
+</ul>
+
+In these situations, staff are required to notify the appropriate person or agency.
+
+<h2>Violations</h2>
+Violation of federal confidentiality laws and regulations by a program is a crime. Suspected violations
+may be reported to appropriate authorities in accordance with federal regulations.
+
+</div>
+
+<div class="check">
+  <input type="checkbox" id="ack">
+  <div>
+    I acknowledge that I have read and understand the confidentiality protections and limits described above.
+  </div>
+</div>
+
+<div class="sig">
+  <div class="sig-label">Client Signature</div>
+  <img id="sigImage" style="max-width:100%; height:70px; border:1px dashed #9ca3af; border-radius:6px; background:#fff; display:block;" />
+</div>
+
+<div class="row">
+  <input type="text" id="patientName" class="field" placeholder="Printed Name" />
+  <input type="text" id="todayDate" class="field" placeholder="Date" />
+</div>
+
+<div class="sig">
+  <div class="sig-label">Counselor Review</div>
+  <div class="sig-box disabled"></div>
+</div>
+
+<div class="row">
+  <div class="field disabled">Counselor Name</div>
+  <div class="field disabled">Date</div>
+</div>
+
+<button class="btn">Save &amp; Continue</button>
+
+<div class="legal">
+  This acknowledgment documents that the client was informed of confidentiality protections and limits.
+  This document is not considered complete until reviewed and signed by counselor.
+</div>
+
+</div>
+
+<script>
+// Auto-fill and button handler
+document.addEventListener('DOMContentLoaded', function() {
+  const patientName = getPatientName();
+  const currentDate = getCurrentDate();
+  
+  if (patientName) {
+    document.getElementById('patientName').value = patientName;
+  }
+  
+  if (currentDate) {
+    document.getElementById('todayDate').value = currentDate;
+  }
+  
+  // Load signature when checkbox is checked
+  const beginData = loadFormData('beginData_v1');
+  const checkbox = document.getElementById('ack');
+  const sigImage = document.getElementById('sigImage');
+  
+  checkbox.addEventListener('change', function() {
+    if (this.checked && beginData && beginData.signature) {
+      sigImage.src = beginData.signature;
+    } else {
+      sigImage.src = '';
+    }
+  });
+  
+  const btn = document.querySelector('.btn');
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    const checkbox = document.getElementById('ack');
+    if (!checkbox.checked) {
+      alert('Please check the acknowledgment box.');
+      return;
+    }
+    
+    const patientNameValue = document.getElementById('patientName').value.trim();
+    const todayDateValue = document.getElementById('todayDate').value.trim();
+    
+    if (!patientNameValue || !todayDateValue) {
+      alert('Please fill in all fields.');
+      return;
+    }
+    
+    // Check if signature was drawn
+    // Save data
+    const confidentialityData = {
+      fields: {
+        patientName: patientNameValue,
+        todayDate: todayDateValue,
+        acknowledged: checkbox.checked
+      },
+      radios: {}
+    };
+    
+    saveFormData('confidentialityData_v1', confidentialityData);
+    
+    // Navigate to next page
+
+      try{ recordConsentEvent("confidentiality"); }catch(e){ console.warn(e); }
+      navigateToPage('payment.html');
+  });
+});
+</script>
+</body>
+</html>

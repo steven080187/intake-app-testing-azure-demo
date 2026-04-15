@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient Toxicology Agreement</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 8px 0 12px;
+    line-height: 1.25;
+  }
+  h2 {
+    font-size: 15px;
+    margin: 14px 0 6px;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .scrollbox {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .scrollbox ul {
+    margin: 8px 0 0 18px;
+    padding: 0;
+  }
+  .scrollbox li {
+    margin: 6px 0;
+  }
+  .sig {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .sig-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .sig-box {
+    height: 70px;
+    border: 1px dashed #9ca3af;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+  .field {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .disabled {
+    background: #eef0f3;
+    color: #9ca3af;
+  }
+  .btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  .legal {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.35;
+    margin-top: 14px;
+  }
+
+
+/* App logo */
+.app-logo-wrap{display:flex;justify-content:center;align-items:center;padding:16px 12px 0;}
+.app-logo{width:min(340px, 80vw);height:auto;display:block;}
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+  <div class="app-logo-wrap"><img src="logo.svg" alt="NCADD Logo" class="app-logo"></div>
+
+<div class="wrap">
+
+
+<h1>Patient Toxicology (Drug Testing) Agreement</h1>
+
+<div class="scrollbox">
+
+<h2>Purpose of Toxicology Testing</h2>
+Toxicology testing (also known as drug testing or urinalysis) may be used by NCADD-SFV as a clinical
+tool to support your individualized treatment plan. Testing helps guide conversations with your
+counselor about substance use, triggers, progress toward goals, and harm-reduction supports.
+Testing is not used as punishment.
+
+<h2>Testing Process</h2>
+Testing is conducted in a manner that prioritizes safety, privacy, accuracy, and respect. Testing
+may include urine or saliva screening and may occur randomly, for cause, or based on requirements
+from referring agencies such as DCFS, probation, or the court.
+
+Substances that may be screened include, but are not limited to:
+<ul>
+  <li>Alcohol, Marijuana, Cocaine</li>
+  <li>Opiates, Fentanyl, Methadone, Oxycodone</li>
+  <li>Amphetamines, Methamphetamines</li>
+  <li>Benzodiazepines, Barbiturates, Buprenorphine</li>
+</ul>
+
+<h2>Your Rights</h2>
+<ul>
+  <li>You will only be tested after providing consent.</li>
+  <li>You may discuss how testing relates to your treatment goals with your counselor.</li>
+  <li>You may ask questions about how results are used in your treatment planning.</li>
+</ul>
+
+<h2>Confidentiality</h2>
+Test results are confidential and protected under federal and state law, including 42 CFR Part 2
+and HIPAA. Results are shared only with you and your treatment team unless you authorize disclosure
+through a Release of Information.
+
+</div>
+
+<div class="check">
+  <input type="checkbox" id="ack">
+  <div>
+    I acknowledge that I have read and understand the Patient Toxicology Agreement and voluntarily
+    consent to toxicology testing as part of my treatment.
+  </div>
+</div>
+
+<div class="sig">
+  <div class="sig-label">Client Signature</div>
+  <img id="sigImage" style="max-width:100%; height:70px; border:1px dashed #9ca3af; border-radius:6px; background:#fff; display:block;" />
+</div>
+
+<div class="row">
+  <input type="text" id="patientName" class="field" placeholder="Printed Name" />
+  <input type="text" id="todayDate" class="field" placeholder="Date" />
+</div>
+
+<div class="sig">
+  <div class="sig-label">Counselor Review</div>
+  <div class="sig-box disabled"></div>
+</div>
+
+<div class="row">
+  <div class="field disabled">Counselor Name</div>
+  <div class="field disabled">Date</div>
+</div>
+
+<button class="btn">Save &amp; Continue</button>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (getPatientName()) document.getElementById('patientName').value = getPatientName();
+  if (getCurrentDate()) document.getElementById('todayDate').value = getCurrentDate();
+  
+  // Load signature when checkbox is checked
+  const beginData = loadFormData('beginData_v1');
+  const checkbox = document.getElementById('ack');
+  const sigImage = document.getElementById('sigImage');
+  
+  checkbox.addEventListener('change', function() {
+    if (this.checked && beginData && beginData.signature) {
+      sigImage.src = beginData.signature;
+    } else {
+      sigImage.src = '';
+    }
+  });
+  
+  document.querySelector('.btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    if (!checkbox.checked) {
+      alert('Please check the acknowledgment box.');
+      return;
+    }
+    
+    const patientNameValue = document.getElementById('patientName').value.trim();
+    const todayDateValue = document.getElementById('todayDate').value.trim();
+    if (!patientNameValue || !todayDateValue) { alert('Please fill in all fields.'); return; }
+    saveFormData('toxicologyData_v1', {fields: {patientName: patientNameValue, todayDate: todayDateValue, acknowledged: checkbox.checked}, radios: {}});
+
+      try{ recordConsentEvent("toxicology"); }catch(e){ console.warn(e); }
+      navigateToPage('followup.html');
+  });
+});
+</script>
+</body>
+</html>

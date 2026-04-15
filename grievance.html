@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grievance & Complaint Policy</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 8px 0 12px;
+    line-height: 1.25;
+  }
+  h2 {
+    font-size: 15px;
+    margin: 14px 0 6px;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .scrollbox {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .scrollbox ul,
+  .scrollbox ol {
+    margin: 8px 0 0 18px;
+    padding: 0;
+  }
+  .scrollbox li {
+    margin: 6px 0;
+  }
+  .ack {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  .sig {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .sig-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .sig-box {
+    height: 70px;
+    border: 1px dashed #9ca3af;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+  .field {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .disabled {
+    background: #eef0f3;
+    color: #9ca3af;
+  }
+  .btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .legal {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.35;
+    margin-top: 14px;
+  }
+
+
+/* App logo */
+.app-logo-wrap{display:flex;justify-content:center;align-items:center;padding:16px 12px 0;}
+.app-logo{width:min(340px, 80vw);height:auto;display:block;}
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+  <div class="app-logo-wrap"><img src="logo.svg" alt="NCADD Logo" class="app-logo"></div>
+
+<div class="wrap">
+
+
+<h1>Grievance & Complaint Policy</h1>
+
+<p>
+You have the right to file a grievance or complaint if you believe you have been treated unfairly,
+discriminated against, or if you are dissatisfied with services received.
+</p>
+
+<div class="scrollbox">
+
+<h2>What is a grievance?</h2>
+A grievance is a concern or complaint related to services, access, staff conduct, discrimination,
+quality of care, or client rights. Grievances may be filed verbally or in writing and must be
+submitted within sixty (60) days of the incident.
+
+<h2>Examples include:</h2>
+<ul>
+  <li>Problems with services or access to care</li>
+  <li>Staff conduct or customer service issues</li>
+  <li>Denial of services, referrals, or appointments</li>
+  <li>Quality or appropriateness of care</li>
+  <li>Billing or fee concerns</li>
+  <li>Violation of client rights</li>
+</ul>
+
+<h2>How to file a grievance</h2>
+<ol>
+  <li>
+    As soon as possible, present the grievance verbally or in writing to the Director of Clinical
+    Services, clearly stating that it is a formal grievance.
+  </li>
+  <li>
+    The Director of Clinical Services will investigate the complaint and notify the County Contract
+    Program Auditor within forty-eight (48) hours.
+  </li>
+  <li>
+    Every effort will be made to resolve the grievance within ten (10) working days.
+  </li>
+  <li>
+    If unresolved, the grievance may be submitted in writing to the President of the Board of
+    Directors of NCADD-SFV.
+  </li>
+  <li>
+    If still unresolved, the grievance may be appealed to Los Angeles County SAPC and, if necessary,
+    the California Department of Health Care Services.
+  </li>
+</ol>
+
+</div>
+
+<div class="check">
+  <input type="checkbox" id="ack">
+  <div>
+    I acknowledge that I have received and understand the Grievance & Complaint Policy, including
+    how to file a grievance and my right to appeal.
+  </div>
+</div>
+
+<div class="sig">
+  <div class="sig-label">Client Signature</div>
+  <img id="sigImage" style="max-width:100%; height:70px; border:1px dashed #9ca3af; border-radius:6px; background:#fff; display:block;" />
+</div>
+
+<div class="row">
+  <input type="text" id="patientName" class="field" placeholder="Printed Name" />
+  <input type="text" id="todayDate" class="field" placeholder="Date" />
+</div>
+
+<div class="sig">
+  <div class="sig-label">Counselor Review</div>
+  <div class="sig-box disabled"></div>
+</div>
+
+<div class="row">
+  <div class="field disabled">Counselor Name</div>
+  <div class="field disabled">Date</div>
+</div>
+
+<button class="btn">Save &amp; Continue</button>
+
+<div class="legal">
+  This acknowledgment documents that the client was informed of grievance and complaint procedures
+  in accordance with program and regulatory requirements.
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (getPatientName()) document.getElementById('patientName').value = getPatientName();
+  if (getCurrentDate()) document.getElementById('todayDate').value = getCurrentDate();
+  
+  // Load signature when checkbox is checked
+  const beginData = loadFormData('beginData_v1');
+  const checkbox = document.getElementById('ack');
+  const sigImage = document.getElementById('sigImage');
+  
+  checkbox.addEventListener('change', function() {
+    if (this.checked && beginData && beginData.signature) {
+      sigImage.src = beginData.signature;
+    } else {
+      sigImage.src = '';
+    }
+  });
+  
+  document.querySelector('.btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    if (!checkbox.checked) { alert('Please check the acknowledgment box.'); return; }
+    const patientNameValue = document.getElementById('patientName').value.trim();
+    const todayDateValue = document.getElementById('todayDate').value.trim();
+    if (!patientNameValue || !todayDateValue) { alert('Please fill in all fields.'); return; }
+    saveFormData('grievanceData_v1', {fields: {patientName: patientNameValue, todayDate: todayDateValue, acknowledged: checkbox.checked}, radios: {}});
+
+      try{ recordConsentEvent("grievance"); }catch(e){ console.warn(e); }
+      navigateToPage('privacy.html');
+  });
+});
+</script>
+</body>
+</html>

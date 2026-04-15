@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Bill of Rights</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 8px 0 12px;
+    line-height: 1.25;
+  }
+  .divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 16px 0;
+  }
+  .scrollbox {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    height: 300px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .scrollbox ol {
+    margin: 8px 0 0 18px;
+    padding: 0;
+  }
+  .scrollbox li {
+    margin: 6px 0;
+  }
+  .section {
+    font-weight: 700;
+    margin: 10px 0 6px;
+  }
+  .check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  .sig {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .sig-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .sig-box {
+    height: 70px;
+    border: 1px dashed #9ca3af;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+  .field {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .disabled {
+    background: #eef0f3;
+    color: #9ca3af;
+  }
+  .btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .legal {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.35;
+    margin-top: 14px;
+  }
+
+
+/* App logo */
+.app-logo-wrap{display:flex;justify-content:center;align-items:center;padding:16px 12px 0;}
+.app-logo{width:min(340px, 80vw);height:auto;display:block;}
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+  <div class="app-logo-wrap"><img src="logo.svg" alt="NCADD Logo" class="app-logo"></div>
+
+<div class="wrap">
+
+
+<h1>Client Bill of Rights</h1>
+
+<div class="scrollbox">
+  All clients enrolled in NCADD-SFV’s substance use disorder outpatient or intensive outpatient treatment
+  program have the following rights as specified in California Department of Health Care Services
+  Alcohol and/or Other Drug Program Certification Standards.
+
+  <ol>
+    <li>To be treated with honesty, respect, dignity, and privacy.</li>
+    <li>To be informed of all aspects of recommended treatment, including risks and alternatives.</li>
+    <li>To receive services from qualified staff.</li>
+    <li>To receive evidence-based treatment.</li>
+    <li>To receive appropriate care for co-occurring conditions when authorized.</li>
+    <li>To participate in the development and review of one’s treatment plan.</li>
+    <li>To remain in treatment for as long as the provider is authorized to treat the client.</li>
+    <li>To receive support and education for families and loved ones when authorized.</li>
+    <li>To receive care in a safe and ethical treatment setting.</li>
+    <li>To be free from abuse, exploitation, coercion, and restraint.</li>
+    <li>To take medications prescribed by a licensed medical professional.</li>
+    <li>To consult with independent treatment specialists or legal counsel at one’s own expense.</li>
+    <li>To confidentiality of communications and personal identifying information as allowed by law.</li>
+    <li>To access one’s own client record according to program procedures.</li>
+    <li>To be informed of reasons for termination or denial of services.</li>
+    <li>To be free from discrimination.</li>
+    <li>To know the cost of services.</li>
+    <li>To be informed of these rights at enrollment.</li>
+    <li>To be informed of complaint procedures and how to contact oversight agencies.</li>
+  </ol>
+
+  If you believe any of your rights have been violated and the issue cannot be resolved with program
+  management, you may contact the California Department of Health Care Services or Los Angeles County
+  Substance Abuse Prevention and Control.
+</div>
+
+<div class="check">
+  <input type="checkbox" id="ack">
+  <div>
+    I acknowledge that I have been advised of and received a copy of my Client Bill of Rights.
+  </div>
+</div>
+
+<div class="sig">
+  <div class="sig-label">Client Signature</div>
+  <img id="sigImage" style="max-width:100%; height:70px; border:1px dashed #9ca3af; border-radius:6px; background:#fff; display:block;" />
+</div>
+
+<div class="row">
+  <input type="text" id="patientName" class="field" placeholder="Printed Name" />
+  <input type="text" id="todayDate" class="field" placeholder="Date" />
+</div>
+
+<div class="divider"></div>
+
+<div class="sig">
+  <div class="sig-label">Counselor Review</div>
+  <div class="sig-box disabled"></div>
+</div>
+
+<div class="row">
+  <div class="field disabled">Counselor Name</div>
+  <div class="field disabled">Date</div>
+</div>
+
+<button class="btn">Save &amp; Continue</button>
+
+<div class="legal">
+  This acknowledgment documents that the client received and reviewed the Client Bill of Rights.
+  This document is not considered complete until reviewed and signed by counselor.
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const patientName = getPatientName();
+  const currentDate = getCurrentDate();
+  
+  if (patientName) document.getElementById('patientName').value = patientName;
+  if (currentDate) document.getElementById('todayDate').value = currentDate;
+  
+  // Load signature when checkbox is checked
+  const beginData = loadFormData('beginData_v1');
+  const checkbox = document.getElementById('ack');
+  const sigImage = document.getElementById('sigImage');
+  
+  checkbox.addEventListener('change', function() {
+    if (this.checked && beginData && beginData.signature) {
+      sigImage.src = beginData.signature;
+    } else {
+      sigImage.src = '';
+    }
+  });
+  
+  const btn = document.querySelector('.btn');
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    if (!checkbox.checked) {
+      alert('Please check the acknowledgment box.');
+      return;
+    }
+    
+    const patientNameValue = document.getElementById('patientName').value.trim();
+    const todayDateValue = document.getElementById('todayDate').value.trim();
+    
+    if (!patientNameValue || !todayDateValue) {
+      alert('Please fill in all fields.');
+      return;
+    }
+    
+    const billofrightsData = {
+      fields: {
+        patientName: patientNameValue,
+        todayDate: todayDateValue,
+        acknowledged: checkbox.checked
+      },
+      radios: {}
+    };
+    
+    saveFormData('billofrightsData_v1', billofrightsData);
+
+      try{ recordConsentEvent("billofrights"); }catch(e){ console.warn(e); }
+      navigateToPage('personalrights.html');
+  });
+});
+</script>
+</body>
+</html>
